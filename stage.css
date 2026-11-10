@@ -19,8 +19,8 @@ body[data-view="home"]::after{content:none;animation:none;will-change:auto}
 #home-title{font-family:'Pinyon Script','Snell Roundhand','Times New Roman',serif;font-size:clamp(62px,8.6vw,119px);letter-spacing:0;line-height:1.04;color:#f3d28e;text-shadow:0 1px 2px #755526,0 3px 28px #e7b4543a}
 #home-title .home-sport{font-family:var(--display-font);font-size:clamp(12px,1.4vw,18px);letter-spacing:.55em;line-height:1.25;text-indent:.55em;margin:11px auto 0;text-shadow:none}
 #home-title .home-sport::before{content:'';display:block;width:min(430px,72vw);height:1px;margin:0 auto 12px;background:linear-gradient(90deg,transparent,#b08b4d8f 20%,#e2bd7a 50%,#b08b4d8f 80%,transparent)}
-.entry-grid{width:min(830px,100%);gap:clamp(11px,1.75svh,17px)}
-.entry-card{min-height:clamp(87px,14.8svh,128px);border-radius:5px}
+.entry-grid{--entry-height:clamp(87px,14.8svh,128px);--entry-gap:clamp(11px,1.75svh,17px);width:min(830px,100%);height:calc(3 * var(--entry-height) + 2 * var(--entry-gap));grid-template-rows:repeat(2,minmax(0,1fr));align-items:center;gap:0}
+.entry-card{height:var(--entry-height);min-height:var(--entry-height);border-radius:5px}
 .entry-card-title{letter-spacing:.045em;font-size:clamp(23px,2.85vw,37px);color:#f2d292}
 .entry-glass{border:1px solid transparent;background:radial-gradient(ellipse 88% 124% at 50% -56%,#5e4a31bc,transparent 75%) padding-box,linear-gradient(157deg,#201b15dd,#0b0a08f0) padding-box,var(--stage-rim) border-box;box-shadow:0 10px 30px #0008,inset 0 0 24px #0007}
 .entry-glass::before{inset:3px;border:1px solid #e3c39058}
@@ -63,7 +63,7 @@ body[data-view="home"].stage-clearing header,body[data-view="home"].stage-cleari
  #home.entry-screen{gap:20px;padding-top:clamp(16px,4.1svh,30px)}
  #home-title{font-size:clamp(54px,13.9vw,84px)}
  #home-title .home-sport::before{margin-bottom:10px}
- .entry-card{min-height:clamp(88px,15svh,119px);border-radius:5px}
+ .entry-grid{--entry-height:clamp(88px,15svh,119px)}
  .entry-card-title{font-size:clamp(24px,7vw,32px)}
 }
 
