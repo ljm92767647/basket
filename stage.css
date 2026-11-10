@@ -19,7 +19,7 @@ body[data-view="home"]::after{content:none;animation:none;will-change:auto}
 #home-title{font-family:'Pinyon Script','Snell Roundhand','Times New Roman',serif;font-size:clamp(62px,8.6vw,119px);letter-spacing:0;line-height:1.04;color:#f3d28e;text-shadow:0 1px 2px #755526,0 3px 28px #e7b4543a}
 #home-title .home-sport{font-family:var(--display-font);font-size:clamp(12px,1.4vw,18px);letter-spacing:.55em;line-height:1.25;text-indent:.55em;margin:11px auto 0;text-shadow:none}
 #home-title .home-sport::before{content:'';display:block;width:min(430px,72vw);height:1px;margin:0 auto 12px;background:linear-gradient(90deg,transparent,#b08b4d8f 20%,#e2bd7a 50%,#b08b4d8f 80%,transparent)}
-.entry-grid{--entry-height:clamp(87px,14.8svh,128px);--entry-gap:clamp(11px,1.75svh,17px);width:min(830px,100%);height:calc(3 * var(--entry-height) + 2 * var(--entry-gap));grid-template-rows:repeat(2,minmax(0,1fr));align-items:center;gap:0}
+.entry-grid{--entry-height:clamp(87px,14.8svh,128px);--entry-gap:clamp(11px,1.75svh,17px);width:min(830px,100%);height:calc(3 * var(--entry-height) + 2 * var(--entry-gap));grid-template-rows:repeat(2,var(--entry-height));align-content:center;align-items:center;gap:clamp(40px,7svh,52px)}
 .entry-card{height:var(--entry-height);min-height:var(--entry-height);border-radius:5px}
 .entry-card-title{letter-spacing:.045em;font-size:clamp(23px,2.85vw,37px);color:#f2d292}
 .entry-glass{border:1px solid transparent;background:radial-gradient(ellipse 88% 124% at 50% -56%,#5e4a31bc,transparent 75%) padding-box,linear-gradient(157deg,#201b15dd,#0b0a08f0) padding-box,var(--stage-rim) border-box;box-shadow:0 10px 30px #0008,inset 0 0 24px #0007}
@@ -59,7 +59,7 @@ body[data-view="home"].stage-clearing header,body[data-view="home"].stage-cleari
 .stage-curtain__half:last-child{transform-origin:right top}
 
 @media(max-width:680px){
- .stage-curtain__half{background:linear-gradient(180deg,#19040558,transparent 34%,transparent 75%,#19040591),repeating-linear-gradient(90deg,#090102 0%,#130305 1.25%,#3e1115 3%,#6c2729 8%,#70272a 12%,#54191c 17%,#24080c 19.25%,#090102 21%);box-shadow:inset 0 12px 22px #25070855,0 9px 22px #0006}
+ .stage-curtain__half{background:linear-gradient(180deg,#19040558,transparent 34%,transparent 75%,#19040591),repeating-linear-gradient(90deg,#090102 0%,#130305 1.2%,#3e1115 2.86%,#6c2729 7.62%,#70272a 11.43%,#54191c 16.19%,#24080c 18.33%,#090102 20%);box-shadow:inset 0 12px 22px #25070855,0 9px 22px #0006}
  #home.entry-screen{gap:20px;padding-top:clamp(16px,4.1svh,30px)}
  #home-title{font-size:clamp(54px,13.9vw,84px)}
  #home-title .home-sport::before{margin-bottom:10px}
