@@ -32,7 +32,6 @@ for (const ref of allRefs) {
 }
 
 function showPlayer(player, ref) {
-  document.querySelector('.player-visual').style.setProperty('--kit-color', player.color || '#576c90');
   const image = document.getElementById('selected-uniform');
   image.src = player.src;
   image.alt = player.name + ' 유니폼';
@@ -177,16 +176,62 @@ showTeams('NBA');
 
 // Each home card opens one collection, while deep links and browser Back still work.
 const screens=['home','clubs','uniforms','notes'];
-function routeCollection(){const hash=decodeURIComponent(location.hash.slice(1));let view=['clubs','uniforms'].includes(hash)?hash:hash.startsWith('line-')||hash==='notes'?'uniforms':'home';document.body.dataset.view=view;for(const id of screens)document.getElementById(id).hidden=!(id===view||(view==='uniforms'&&id==='notes'));document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='uniforms')arrange();window.scrollTo({top:0,behavior:'instant'});if(hash.startsWith('line-')){const entry=document.getElementById(hash);if(entry){document.getElementById('notes-archive').open=true;entry.open=true;entry.scrollIntoView({block:'start'})}}if(view==='home')requestAnimationFrame(updateHomePosition)}
-const homeStage=document.querySelector('.entry-carousel'),homeTrack=document.querySelector('.entry-track'),homeCards=[...document.querySelectorAll('.entry-card')];let homeIndex=0,homePointer=null,homeSuppress=0;
-function updateHomePosition(){document.querySelector('.entry-window').scrollLeft=0;homeTrack.style.setProperty('--active',homeIndex);homeTrack.style.setProperty('--drag-x','0px');homeCards.forEach((card,i)=>{card.classList.toggle('is-current',i===homeIndex);card.style.setProperty('--side',Math.sign(i-homeIndex));card.tabIndex=i===homeIndex?0:-1});document.querySelector('.entry-prev').disabled=homeIndex===0;document.querySelector('.entry-next').disabled=homeIndex===homeCards.length-1;document.querySelector('.entry-announcement').textContent=`${homeIndex+1} / ${homeCards.length} · ${homeCards[homeIndex].getAttribute('aria-label')}`}
-function moveHome(step){homeIndex=Math.max(0,Math.min(homeCards.length-1,homeIndex+step));updateHomePosition()}
-document.querySelector('.entry-prev').addEventListener('click',()=>moveHome(-1));document.querySelector('.entry-next').addEventListener('click',()=>moveHome(1));
-let homeWheelTotal=0,homeWheelLock=0,homeWheelLast=0;
-homeStage.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();const now=performance.now();if(homePointer||now<homeWheelLock)return;if(now-homeWheelLast>160)homeWheelTotal=0;homeWheelLast=now;const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;homeWheelTotal+=delta*(e.deltaMode===1?16:e.deltaMode===2?innerWidth:1);if(Math.abs(homeWheelTotal)<38)return;moveHome(homeWheelTotal>0?1:-1);homeWheelTotal=0;homeWheelLock=now+520},{passive:false});
-homeStage.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('.entry-arrow'))return;homePointer={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}});
-homeStage.addEventListener('pointermove',e=>{const p=homePointer;if(!p||p.id!==e.pointerId)return;const dx=e.clientX-p.x;if(!p.moved&&Math.abs(dx)>7&&Math.abs(dx)>Math.abs(e.clientY-p.y)){p.moved=true;homeStage.setPointerCapture(e.pointerId)}if(p.moved){homeStage.classList.add('is-dragging');homeTrack.style.setProperty('--drag-x',dx*((homeIndex===0&&dx>0)||(homeIndex===homeCards.length-1&&dx<0)?.25:1)+'px')}});
-function finishHome(e){const p=homePointer;if(!p||p.id!==e.pointerId)return;const dx=e.clientX-p.x;if(p.moved){homeSuppress=performance.now()+400;if(e.type!=='pointercancel'&&Math.abs(dx)>Math.min(80,innerWidth*.16))homeIndex=Math.max(0,Math.min(homeCards.length-1,homeIndex+(dx<0?1:-1)))}if(homeStage.hasPointerCapture(e.pointerId))homeStage.releasePointerCapture(e.pointerId);homePointer=null;homeStage.classList.remove('is-dragging');updateHomePosition()}
-homeStage.addEventListener('pointerup',finishHome);homeStage.addEventListener('pointercancel',finishHome);homeStage.addEventListener('dragstart',e=>e.preventDefault());homeStage.addEventListener('click',e=>{if(performance.now()<homeSuppress){e.preventDefault();e.stopPropagation()}},true);
-homeStage.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveHome(e.key==='ArrowRight'?1:-1)}if(e.key==='Home'||e.key==='End'){e.preventDefault();homeIndex=e.key==='Home'?0:homeCards.length-1;updateHomePosition();homeStage.focus({preventScroll:true})}if(e.key==='Enter'&&e.target===homeStage){e.preventDefault();location.hash=homeCards[homeIndex].hash}});
-homeCards.forEach(card=>{card.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||homePointer?.moved)return;const r=card.getBoundingClientRect();card.style.setProperty('--light-x',100*(e.clientX-r.left)/r.width+'%');card.style.setProperty('--light-y',100*(e.clientY-r.top)/r.height+'%')});card.addEventListener('pointerleave',()=>{card.style.removeProperty('--light-x');card.style.removeProperty('--light-y')})});window.addEventListener('hashchange',routeCollection);updateHomePosition();routeCollection();
+function routeCollection(){const hash=decodeURIComponent(location.hash.slice(1));let view=['clubs','uniforms'].includes(hash)?hash:hash.startsWith('line-')||hash==='notes'?'uniforms':'home';document.body.dataset.view=view;for(const id of screens)document.getElementById(id).hidden=!(id===view||(view==='uniforms'&&id==='notes'));document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='uniforms')arrange();window.scrollTo({top:0,behavior:'instant'});if(hash.startsWith('line-')){const entry=document.getElementById(hash);if(entry){document.getElementById('notes-archive').open=true;entry.open=true;entry.scrollIntoView({block:'start'})}}}
+window.addEventListener('hashchange',routeCollection);routeCollection();
+
+// Clear the home content, fade in the curtain, then hold before opening it.
+const curtain = document.querySelector('.stage-curtain');
+const curtainHalves = [...(curtain?.children || [])];
+const reducedStageMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let curtainBusy = false;
+document.querySelector('.entry-grid')?.addEventListener('click', async event => {
+  const link = event.target.closest('.entry-card');
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reducedStageMotion.matches || !curtainHalves[0]?.animate) return;
+  event.preventDefault();
+  if (curtainBusy) return;
+  curtainBusy = true;
+  document.body.classList.add('stage-clearing');
+  const previousHash = location.hash;
+  const effects = [];
+  function animatePanels(frames, options) {
+    const batch = curtainHalves.map((panel, i) => panel.animate(frames(i), { ...options, fill:'both' }));
+    effects.push(...batch);
+    return Promise.all(batch.map(effect => effect.finished));
+  }
+  function openCollection() {
+    if (location.hash !== previousHash) return;
+    history.pushState(null, '', link.hash);
+    routeCollection();
+  }
+  try {
+    await new Promise(resolve => setTimeout(resolve, 140));
+    if (location.hash !== previousHash) return;
+    curtain.hidden = false;
+    await animatePanels(() => [{ opacity:0 }, { opacity:1 }], { duration:820, easing:'ease-in-out' });
+    await new Promise(resolve => setTimeout(resolve, 360));
+    if (location.hash !== previousHash) return;
+    openCollection();
+    await animatePanels(i => [{ transform:'translateX(0)' }, { transform:`translateX(${i === 0 ? -104 : 104}%) scaleX(.9)` }], { duration:1620, easing:'cubic-bezier(.52,.07,.34,1)' });
+  } catch {
+    openCollection();
+  } finally {
+    curtain.hidden = true;
+    effects.forEach(effect => effect.cancel());
+    document.body.classList.remove('stage-clearing');
+    curtainBusy = false;
+  }
+});
+
+// Move a warm gold reflection across the black glass with the pointer.
+for (const card of document.querySelectorAll('.entry-card')) {
+  card.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--reflect-x', (event.clientX - bounds.left) + 'px');
+    card.style.setProperty('--reflect-y', (event.clientY - bounds.top) + 'px');
+    card.toggleAttribute('data-reflect', true);
+  });
+  const clearReflection = () => card.removeAttribute('data-reflect');
+  card.addEventListener('pointerleave', clearReflection);
+  card.addEventListener('pointercancel', clearReflection);
+}
