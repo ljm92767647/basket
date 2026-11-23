@@ -81,3 +81,13 @@ dialog::backdrop{background:#000b}
 .player-note:target{background:#17130ebf}
 .scroll-control input{background:#735b34}.scroll-control input::-webkit-slider-thumb{background:var(--gold);border-color:#14110b}.scroll-control input::-moz-range-thumb{background:var(--gold);border-color:#14110b}
 @media(min-width:801px){.player-visual>.uniform-art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(60%,315px);width:auto;max-width:82%;aspect-ratio:2/3}.player-visual>#selected-name{position:absolute;left:18px;right:18px;bottom:24px}}
+
+/* Responsive skill paragraphs shared by the archive and player dialog. */
+.mobile-skill-copy{display:none}
+@media(max-width:800px){
+ .player-copy>.note-line{display:none}
+ .mobile-skill-copy{display:block;min-width:0;max-width:100%;font-family:var(--body-font);font-size:13px;line-height:1.95;font-weight:400;text-align:left;word-break:keep-all;overflow-wrap:anywhere;white-space:normal}
+ .mobile-skill-copy p{margin:0 0 1em;font:inherit;color:inherit;letter-spacing:normal}
+ .mobile-skill-copy p:last-child{margin-bottom:0}
+ .mobile-skill-copy .skill-subheading{margin-top:1.5em;margin-bottom:.65em}
+}

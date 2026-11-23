@@ -5,6 +5,32 @@ const galleryObservers = [];
 const mobile = matchMedia('(max-width: 800px)');
 let mode = 'roles';
 
+// Mobile paragraphs join manual line breaks without changing the desktop copy.
+const mobileSkillGroups = {
+  'line-127': [[0], [1], [2], [3, 4], [5], [6], [7], [8, 9], [10, 11, 12, 13]],
+  'line-142': [[0], [1], [2, 3]],
+  'line-147': [[0, 1, 2]],
+  'line-156': [[0], [1, 2], [3], [4], [5]],
+  'line-168': [[0, 1], [2], [3, 4]],
+  'line-174': [[0, 1, 2], [3]],
+  'line-194': [[0], [1, 2, 3, 4, 5], [6]],
+  'line-211': [[0], [1, 2]]
+};
+for (const note of document.querySelectorAll('.player-note')) {
+  const copy = note.querySelector('.player-copy');
+  const lines = [...copy.querySelectorAll('.note-line')].map(line => line.textContent.trim().replace(/\s+/g, ' '));
+  const paragraphs = document.createElement('div');
+  paragraphs.className = 'mobile-skill-copy';
+  const groups = mobileSkillGroups[note.id] || lines.map((_, index) => [index]);
+  for (const group of groups) {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = group.map(index => lines[index]).join(' ');
+    if (paragraph.textContent === '커리 슈팅 매커니즘 -') paragraph.className = 'skill-subheading';
+    paragraphs.append(paragraph);
+  }
+  copy.append(paragraphs);
+}
+
 const allRefs = new Set(DATA.roles.flatMap(row => row.images));
 for (const ref of allRefs) {
   const player = DATA.jerseys[ref];
