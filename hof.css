@@ -471,3 +471,12 @@ h1,h2,h3,.brand,.archive-title{font-family:var(--pg-serif)}
 /* Same tab treatment for sport selection and player arrangements. */
 .hof-trophy{left:71.8%!important}
 .hof-trophy img{filter:none!important}
+
+/* Match soccer's clipped reflection, instead of a full-panel diagonal shine. */
+.hof-trophy{left:69.8%!important}
+#player-dialog .player-visual{--beam-x:50%;background:radial-gradient(ellipse 64% 40% at 50% 44%,rgba(226,201,152,.1),transparent 68%),linear-gradient(168deg,#1b2330 0%,#121823 46%,#070a0e 100%)!important}
+#player-dialog .player-visual::before{clip-path:polygon(37% 0,63% 0,99% 100%,1% 100%)!important}
+@media(max-width:600px){
+ #player-dialog .player-visual{--beam-x:calc(100% - 70px)}
+ #player-dialog .player-visual::before{clip-path:polygon(calc(var(--beam-x) - 20px) 0,calc(var(--beam-x) + 20px) 0,calc(var(--beam-x) + 86px) 100%,calc(var(--beam-x) - 86px) 100%)!important}
+}
