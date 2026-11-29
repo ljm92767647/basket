@@ -238,7 +238,7 @@ header nav a[aria-current="page"]::after{content:'';position:absolute;left:0;rig
 #player-dialog .player-information{padding-top:26px}
 #player-dialog #selected-skills{color:#cbbda9}
 
-.collection-toolbar{border-top:1px solid var(--pg-hair2)}
+:is(.collection-toolbar,.team-toolbar){border-top:1px solid var(--pg-hair2)}
 .modes button,.view-modes button{border-radius:0!important;background:transparent!important;
  border:1px solid var(--pg-hair)!important;color:#a3927e!important;
  font-family:var(--pg-sans)!important;font-size:9px!important;font-weight:500!important;
@@ -265,13 +265,13 @@ a.back{border-radius:0!important;background:rgba(12,7,5,.9)!important;border:1px
 @media(max-width:860px){.hof-trophy{transform:translate(-26%,-20%)}}
 
 /* ── 포지션 / 플레이 투 런 : 세그먼트 컨트롤 ── */
-.collection-toolbar .modes{display:inline-flex;gap:0;padding:3px;
+:is(.collection-toolbar,.team-toolbar) .modes{display:inline-flex;gap:0;padding:3px;
  border:1px solid rgba(214,196,164,.22);background:rgba(255,248,236,.03);backdrop-filter:blur(6px)}
-.collection-toolbar .modes button,.view-modes button{border:0!important;background:transparent!important;
+:is(.collection-toolbar,.team-toolbar) .modes button,.view-modes button{border:0!important;background:transparent!important;
  border-radius:0!important;padding:11px 20px!important;font-size:9px!important;letter-spacing:.28em!important;
  color:#9a8f7e!important;position:relative;transition:color .32s}
-.collection-toolbar .modes button:hover{color:#efe3cc!important;background:transparent!important}
-.collection-toolbar .modes button[aria-pressed=true]{color:#15100a!important;
+:is(.collection-toolbar,.team-toolbar) .modes button:hover{color:#efe3cc!important;background:transparent!important}
+:is(.collection-toolbar,.team-toolbar) .modes button[aria-pressed=true]{color:#15100a!important;
  background:linear-gradient(180deg,#f3e6ca,#d9c091 62%,#c4a977)!important;
  box-shadow:0 2px 14px rgba(224,200,152,.22)}
 
@@ -333,16 +333,16 @@ header nav a[aria-current="page"]{color:#efe2c8}
 header nav a[aria-current="page"]::after{background:linear-gradient(90deg,transparent,#c8a96f,transparent)}
 
 /* ── 툴바: 상단바 메뉴와 같은 언어 ── */
-.collection-toolbar{border-top:1px solid rgba(200,169,111,.12)}
-.collection-toolbar .modes{display:inline-flex;gap:clamp(16px,2.4vw,34px);padding:0;border:0;background:none;
+:is(.collection-toolbar,.team-toolbar){border-top:1px solid rgba(200,169,111,.12)}
+:is(.collection-toolbar,.team-toolbar) .modes{display:inline-flex;gap:clamp(16px,2.4vw,34px);padding:0;border:0;background:none;
  backdrop-filter:none}
-.collection-toolbar .modes button,.view-modes button{position:relative;border:0!important;background:none!important;
+:is(.collection-toolbar,.team-toolbar) .modes button,.view-modes button{position:relative;border:0!important;background:none!important;
  border-radius:0!important;padding:9px 0!important;font-family:var(--pg-sans)!important;font-weight:500!important;
  font-size:9.5px!important;letter-spacing:.3em!important;text-transform:uppercase;color:#9c8b78!important;
  box-shadow:none!important;transition:color .3s}
-.collection-toolbar .modes button:hover{color:#efe2c8!important}
-.collection-toolbar .modes button[aria-pressed=true]{color:#efe2c8!important;background:none!important}
-.collection-toolbar .modes button[aria-pressed=true]::after{content:'';position:absolute;left:0;right:0;bottom:0;
+:is(.collection-toolbar,.team-toolbar) .modes button:hover{color:#efe2c8!important}
+:is(.collection-toolbar,.team-toolbar) .modes button[aria-pressed=true]{color:#efe2c8!important;background:none!important}
+:is(.collection-toolbar,.team-toolbar) .modes button[aria-pressed=true]::after{content:'';position:absolute;left:0;right:0;bottom:0;
  height:1px;background:linear-gradient(90deg,transparent,#c8a96f,transparent)}
 
 /* ── 팝업: 유니폼과 이름 중앙 정렬 ── */
@@ -467,3 +467,7 @@ h1,h2,h3,.brand,.archive-title{font-family:var(--pg-serif)}
  #player-dialog .player-visual>.uniform-art{position:relative!important;inset:auto!important;transform:none!important;flex:0 0 auto!important;width:210px!important;height:315px!important;max-width:82%!important}
  #player-dialog .player-visual>h2{position:static!important;inset:auto!important;flex:0 0 auto!important;width:100%!important;text-align:center!important;margin:0!important}
 }
+
+/* Same tab treatment for sport selection and player arrangements. */
+.hof-trophy{left:71.8%!important}
+.hof-trophy img{filter:none!important}
