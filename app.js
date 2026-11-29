@@ -205,49 +205,6 @@ const screens=['home','clubs','uniforms','notes'];
 function routeCollection(){const hash=decodeURIComponent(location.hash.slice(1));let view=['clubs','uniforms'].includes(hash)?hash:hash.startsWith('line-')||hash==='notes'?'uniforms':'home';document.body.dataset.view=view;for(const id of screens)document.getElementById(id).hidden=!(id===view||(view==='uniforms'&&id==='notes'));document.querySelectorAll('header nav a').forEach(a=>{if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='uniforms')arrange();window.scrollTo({top:0,behavior:'instant'});if(hash.startsWith('line-')){const entry=document.getElementById(hash);if(entry){document.getElementById('notes-archive').open=true;entry.open=true;entry.scrollIntoView({block:'start'})}}}
 window.addEventListener('hashchange',routeCollection);routeCollection();
 
-// Clear the home content, fade in the curtain, then hold before opening it.
-const curtain = document.querySelector('.stage-curtain');
-const curtainHalves = [...(curtain?.children || [])];
-const reducedStageMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let curtainBusy = false;
-document.querySelector('.entry-grid')?.addEventListener('click', async event => {
-  const link = event.target.closest('.entry-card');
-  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || reducedStageMotion.matches || !curtainHalves[0]?.animate) return;
-  event.preventDefault();
-  if (curtainBusy) return;
-  curtainBusy = true;
-  document.body.classList.add('stage-clearing');
-  const previousHash = location.hash;
-  const effects = [];
-  function animatePanels(frames, options) {
-    const batch = curtainHalves.map((panel, i) => panel.animate(frames(i), { ...options, fill:'both' }));
-    effects.push(...batch);
-    return Promise.all(batch.map(effect => effect.finished));
-  }
-  function openCollection() {
-    if (location.hash !== previousHash) return;
-    history.pushState(null, '', link.hash);
-    routeCollection();
-  }
-  try {
-    await new Promise(resolve => setTimeout(resolve, 140));
-    if (location.hash !== previousHash) return;
-    curtain.hidden = false;
-    await animatePanels(() => [{ opacity:0 }, { opacity:1 }], { duration:820, easing:'ease-in-out' });
-    await new Promise(resolve => setTimeout(resolve, 360));
-    if (location.hash !== previousHash) return;
-    openCollection();
-    await animatePanels(i => [{ transform:'translateX(0)' }, { transform:`translateX(${i === 0 ? -104 : 104}%) scaleX(.9)` }], { duration:1620, easing:'cubic-bezier(.52,.07,.34,1)' });
-  } catch {
-    openCollection();
-  } finally {
-    curtain.hidden = true;
-    effects.forEach(effect => effect.cancel());
-    document.body.classList.remove('stage-clearing');
-    curtainBusy = false;
-  }
-});
-
 // Move a warm gold reflection across the black glass with the pointer.
 for (const card of document.querySelectorAll('.entry-card')) {
   card.addEventListener('pointermove', event => {

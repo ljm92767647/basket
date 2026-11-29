@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+<defs>
+ <radialGradient id="red" cx=".35" cy=".12" r=".76"><stop stop-color="#491706"/><stop offset=".46" stop-color="#210908"/><stop offset="1" stop-color="#080405"/></radialGradient>
+ <linearGradient id="amber" x1="0" y1="0" x2=".7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#efad23"/><stop offset="1" stop-color="#9b3209"/></linearGradient>
+ <linearGradient id="gold" x2=".2" y2="1"><stop stop-color="#b9750e"/><stop offset="1" stop-color="#f4b836"/></linearGradient>
+ <linearGradient id="copper" x2="1" y2="1"><stop stop-color="#aa4b0c"/><stop offset="1" stop-color="#4c1b05"/></linearGradient>
+ <linearGradient id="shade" y2="1"><stop stop-color="#090504" stop-opacity="0"/><stop offset="1" stop-color="#080405"/></linearGradient>
+</defs>
+
+<!-- Reference geometry: the same angular ribbon runs from the left edge to the upper centre. -->
+<g>
+<path fill="#190d05" d="M0 0H49L0 49Z"/><path fill="#321904" d="M16 39 49 6v33Z"/>
+<path fill="#130d05" d="M49 0h24v18Z"/><path fill="#301c05" d="M73 0h35v18H73Z"/><path fill="#080605" d="m108 0-35 18h35Z"/>
+<path fill="#5b2b07" d="M108 0h51l-17 18h-51Z"/><path fill="#9a490c" d="M159 0h36l-18 18Z"/><path fill="#d17116" d="m177 0 18 0-18 18Z"/>
+<path fill="#6c3106" d="M195 0h51v18h-69Z"/><path fill="#8d4508" d="M246 0h34l-17 18Z"/><path fill="#cb7917" d="m280 0 33 18h-33Z"/>
+<path fill="#4e2807" d="M313 0h20l-20 18Z"/><path fill="#0c0804" d="m333 0 16 18h-36Z"/><path fill="#776018" d="M364 0h32l-16 19Z"/>
+<path fill="#070605" d="M49 18h59L73 52H49Z"/><path fill="#271205" d="m73 52 35-34 35 34Z"/>
+<path fill="url(#amber)" d="M108 18h138l-69 68Z"/>
+<path fill="url(#gold)" d="m177 52 34-34v34Z"/><path fill="#8d3c07" d="m177 52 34-34h-34Z"/>
+<path fill="#a65b0e" d="M211 18h35l-35 34Z"/><path fill="#100b05" d="m211 52 35-34v34Z"/>
+<path fill="#4e2a05" d="M246 18h33l-33 34Z"/><path fill="#130b04" d="m246 52 33-34v34Z"/>
+<path fill="#c19520" d="M279 18h69l-35 34Z"/><path fill="#7b5811" d="m313 18 35 0-35 34Z"/>
+<path fill="#090605" d="M0 49h15v24H0Z"/><path fill="#231105" d="m15 39 34 34V39Z"/>
+<path fill="#1c1004" d="m49 52 24 34H49Z"/><path fill="#4e2205" d="M73 52h35v34Z"/><path fill="#190f05" d="m108 52 35 34h-35Z"/>
+<path fill="#2c1605" d="M143 52h34l-34 34Z"/><path fill="#cd7717" d="M177 86h-34l34-34Z"/>
+<path fill="#542909" d="M177 86 211 52l34 34Z"/><path fill="#c9871c" d="M211 52h68l-34 34Z"/>
+<path fill="url(#amber)" d="M177 86h68l-35 34Z"/>
+<path fill="#100a05" d="M0 94 15 110H0Z"/><path fill="#341805" d="M0 110h15v32Z"/><path fill="#554321" d="M15 110v32h34Z"/>
+<path fill="#0b0805" d="m49 86 28 35H49Z"/><path fill="#3c1a04" d="M49 86h59l-31 35Z"/>
+<path fill="url(#copper)" d="M77 86h66v67Z"/><path fill="#d17d20" d="m108 86 35 35V86Z"/>
+<path fill="#2b1305" d="M77 121h32l-32 33Z"/><path fill="#542306" d="m77 121 32 0-32 19Z"/>
+<path fill="#080605" d="m109 121 34 32-34 33Z"/><path fill="#100b06" d="M49 142h28l-28 32Z"/>
+<path fill="#2f291a" d="M15 177v33h34Z"/><path fill="#130d07" d="M0 240h49L0 280Z"/>
+</g>
+
+</svg>

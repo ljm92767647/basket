@@ -1,0 +1,469 @@
+/* ───── HALL OF FAME · 삼각 패싯 배경 + 트로피 시작 화면 ───── */
+:root{
+ --hf-cream:#fff4df; --hf-gold:#f0c877; --hf-gold2:#c9873a;
+ --hf-line:rgba(240,200,119,.34); --hf-line2:rgba(240,200,119,.16);
+ --hf-serif:'DM Serif Display',Georgia,serif;
+ --hf-sans:'DM Sans','S-Core Dream',sans-serif;
+}
+html,body{background:#080405}
+body{background-color:#080405;background-image:url('assets/hof-reference-bg.svg'),radial-gradient(ellipse 95% 90% at 30% 0%,#35100c,#0c0506 75%,#080405);background-size:100% auto,cover;background-position:left top,center;background-repeat:no-repeat;background-attachment:fixed}
+body::before{display:none!important}
+.club-page,#uniforms,#abilities,.collection-page{background:transparent!important}
+body[data-view="home"] header{background:transparent}
+
+/* ───── 시작 화면 ───── */
+#home.entry-screen{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,1.04fr);
+ align-items:stretch;gap:clamp(16px,2.4vw,44px);
+ padding:clamp(4px,1.6vh,20px) clamp(20px,3.2vw,52px) clamp(12px,2.2vh,28px);
+ height:calc(100svh - var(--hf-head,68px));max-height:calc(100svh - var(--hf-head,68px));overflow:hidden}
+
+.hof-hero{position:relative;align-self:start;display:flex;align-items:flex-start;justify-content:flex-start;
+ gap:clamp(4px,1vw,22px);min-width:0}
+.hof-hero::before{content:'';position:absolute;left:-14%;top:-18%;width:118%;height:136%;
+ background:radial-gradient(ellipse 50% 46% at 44% 50%,rgba(10,4,3,.62),rgba(10,4,3,.26) 56%,transparent 76%);
+ pointer-events:none}
+#home-title{position:relative;z-index:2;display:block;margin:0;flex:1 1 auto;min-width:0;text-align:left}
+.hof-wm{display:block;width:100%;max-width:min(51vw,820px);height:auto;
+ max-height:calc(100svh - var(--hf-head,68px) - 72px);object-fit:contain;object-position:left center;
+ filter:drop-shadow(0 10px 30px rgba(0,0,0,.55))}
+#home-title .home-sport{display:block;margin:clamp(4px,.8vh,12px) 0 0 clamp(6px,.8vw,14px);
+ font-family:var(--hf-sans);font-weight:500;font-size:clamp(9px,.8vw,12px);
+ letter-spacing:.6em;text-indent:.6em;color:var(--hf-gold)}
+.hof-trophy{position:relative;z-index:2;flex:0 0 auto;align-self:flex-start;
+ margin-top:clamp(6px,2.4vh,34px);margin-left:clamp(-28px,-1.4vw,-6px)}
+.hof-trophy img{display:block;height:clamp(160px,29vh,288px);width:auto;
+ filter:drop-shadow(0 22px 34px rgba(0,0,0,.66)) drop-shadow(0 0 34px rgba(214,120,34,.2))}
+
+/* ───── 분류 3줄 (버튼이 아니라 선으로 나뉜 줄) ───── */
+.entry-grid{display:flex;flex-direction:column;justify-content:flex-end;gap:0;width:100%;
+ max-width:660px;justify-self:end;align-self:stretch;padding-bottom:clamp(4px,2vh,26px)}
+.entry-card:first-of-type{border-top:1px solid var(--hf-line)}
+.entry-card{position:relative;display:flex;align-items:center;justify-content:space-between;
+ gap:14px;padding:clamp(18px,3.1vh,34px) clamp(4px,.6vw,10px) clamp(18px,3.1vh,34px) 0;
+ border-bottom:1px solid var(--hf-line);background:none;border-radius:0;overflow:visible}
+.entry-glass,.entry-glint{display:none}
+.entry-card::before{content:'01';flex:0 0 auto;font-family:var(--hf-sans);font-weight:500;
+ font-size:10px;letter-spacing:.34em;color:var(--hf-gold2);width:46px}
+.entry-card:nth-child(2)::before{content:'02'}
+.entry-card:nth-child(3)::before{content:'03'}
+.entry-card-title{flex:1 1 auto;text-align:left;font-family:var(--hf-serif);font-weight:400;
+ font-size:clamp(23px,2.3vw,36px);letter-spacing:.14em;color:var(--hf-cream);line-height:1;
+ transition:color .3s,transform .4s}
+.entry-card::after{content:'→';flex:0 0 auto;font-family:var(--hf-sans);font-size:18px;
+ color:var(--hf-gold);opacity:.5;transition:transform .4s,opacity .3s}
+.entry-card:is(:hover,:focus-visible) .entry-card-title{color:var(--hf-gold);transform:translateX(6px)}
+.entry-card:is(:hover,:focus-visible)::after{transform:translateX(7px);opacity:1}
+
+/* ───── 모바일 ───── */
+@media(max-width:860px){
+ #home.entry-screen{grid-template-columns:1fr;align-content:center;gap:clamp(18px,3.4vh,34px);
+  padding:clamp(4px,1.4vh,14px) 16px 16px;height:calc(100svh - var(--hf-head,56px));max-height:none}
+ .hof-hero{gap:6px;align-items:center}
+ .hof-hero::before{left:-18%;width:136%}
+ .hof-wm{max-width:none;max-height:38svh}
+ #home-title{flex:1 1 66%}
+ #home-title .home-sport{font-size:8.5px;letter-spacing:.46em;text-indent:.46em;margin-top:8px}
+ .hof-trophy{flex:0 0 28%}
+ .hof-trophy img{height:auto;width:100%;max-height:30svh}
+ .entry-grid{max-width:none;justify-self:stretch}
+ .entry-card{padding:clamp(14px,2.4vh,22px) 2px}
+ .entry-card::before{width:34px;font-size:9px;letter-spacing:.28em}
+ .entry-card-title{font-size:clamp(21px,6.2vw,27px);letter-spacing:.11em}
+}
+
+/* Keep the reference title, trophy and menu together across viewport sizes. */
+#home.entry-screen{grid-template-columns:minmax(0,1.65fr) minmax(280px,.9fr);align-items:center;height:auto;min-height:calc(100svh - var(--hf-head,68px));max-height:none;gap:clamp(20px,3vw,58px);padding:28px 4vw 44px}
+.hof-hero{align-self:center;align-items:center;gap:0}
+.hof-hero::before{display:none}
+#home-title{flex:1 1 78%}
+.hof-wm{max-width:none;width:100%;max-height:72svh;object-position:left center}
+#home-title .home-sport{font-size:clamp(12px,1.1vw,17px);letter-spacing:.4em}
+#home-title .home-sport::before{display:none}
+.hof-trophy{flex:0 0 23%;align-self:center;margin:14% 0 0 -2%;min-width:0}
+.hof-trophy img{width:100%;height:auto;max-height:36svh;object-fit:contain}
+.entry-grid{align-self:center;justify-content:center;padding:0;gap:0;width:100%}
+.entry-card{min-height:0;padding:clamp(25px,4.4vh,43px) 0;box-shadow:none}
+@media(max-width:860px){
+ #home.entry-screen{grid-template-columns:1fr;align-content:center;gap:clamp(30px,5svh,52px);min-height:calc(100svh - var(--hf-head,56px));padding:18px 6vw 30px;overflow:visible}
+ .hof-hero{width:100%;align-self:center;max-width:600px;justify-self:center}
+ #home-title{flex:1 1 76%}
+ .hof-wm{max-height:45svh;width:100%;object-position:left center}
+ .hof-trophy{flex:0 0 25%;margin:15% 0 0 -1%}
+ .hof-trophy img{max-height:27svh;width:100%;height:auto}
+ #home-title .home-sport{font-size:12px;margin-top:10px}
+ .entry-grid{max-width:600px;justify-self:center;gap:0}
+ .entry-card{padding:22px 0;min-height:0}
+ .entry-card-title{font-size:25px}
+}
+@media(max-height:560px) and (min-width:861px){.hof-wm{max-height:70svh}.entry-card{padding:24px 0}}
+
+@media(max-width:860px){#home.entry-screen{align-content:start;padding-top:clamp(38px,6svh,60px)}}
+
+/* Marked placement: trophy beside the upper title; menu rows lower on the stage. */
+body:not([data-view="home"]){background-image:var(--hof-page-background);background-size:cover}
+@media(min-width:861px){
+ .hof-trophy{transform:translate(-40%,-45%)}
+ .entry-grid{transform:translateY(clamp(60px,13svh,145px))}
+}
+@media(max-width:860px){.hof-trophy{transform:translateY(-14%)}}
+
+/* Keep the reference facets tucked into the upper-left corner. */
+body[data-view="home"]{background-size:88% auto,cover;background-position:-5vw -2.8vw,center}
+@media(max-width:860px){body[data-view="home"]{background-size:88% auto,cover;background-position:-6vw -3vw,center}}
+
+/* ═══════════ PREMIUM PASS ═══════════ */
+:root{
+ --pg-cream:#fff6e6; --pg-light:#f0d9a6; --pg-gold:#d7b273; --pg-mid:#a87c3c; --pg-deep:#5e421d;
+ --pg-hair:rgba(215,178,115,.26); --pg-hair2:rgba(215,178,115,.13);
+ --pg-ink:#0b0605;
+ --pg-serif:'DM Serif Display',Georgia,serif;
+ --pg-sans:'DM Sans','S-Core Dream',system-ui,sans-serif;
+}
+
+/* ── 상단바 ── */
+body header{height:auto;min-height:0;padding:0 clamp(18px,3.4vw,52px);
+ display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+body:not([data-view="home"]) header{background:linear-gradient(180deg,rgba(10,6,5,.93),rgba(10,6,5,.74));
+ border-bottom:1px solid var(--pg-hair2);backdrop-filter:blur(14px) saturate(1.1)}
+body[data-view="home"] header{background:linear-gradient(180deg,rgba(9,5,4,.62),transparent);border-bottom:0}
+header .brand{display:flex;align-items:center;gap:11px;padding:15px 0}
+header .brand{font-family:var(--pg-serif);font-weight:400;font-size:clamp(19px,1.7vw,25px);
+ letter-spacing:.015em;line-height:1;
+ background:linear-gradient(176deg,var(--pg-cream),var(--pg-light) 46%,var(--pg-gold));
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+header .brand .brand-sport{font-family:var(--pg-sans)!important;font-weight:500;font-size:9px!important;letter-spacing:.44em;
+ text-indent:.44em;line-height:1;color:var(--pg-mid);-webkit-text-fill-color:currentColor;
+ padding-left:12px;border-left:1px solid var(--pg-hair);align-self:center}
+header nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,34px);margin-left:auto}
+header nav a{position:relative;font-family:var(--pg-sans);font-weight:500;font-size:10px;
+ letter-spacing:.3em;text-transform:uppercase;color:#9a8a79;padding:7px 0;
+ transition:color .3s;text-shadow:none}
+header nav a:hover{color:var(--pg-light)}
+header nav a[aria-current="page"]{color:var(--pg-cream)}
+header nav a[aria-current="page"]::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
+ background:linear-gradient(90deg,transparent,var(--pg-gold),transparent)}
+
+/* ── 트로피: a→f 연결선 위로 ── */
+@media(min-width:861px){
+ .hof-trophy{transform:translate(-70%,-38%)}
+ .hof-trophy img{filter:drop-shadow(0 26px 38px rgba(0,0,0,.72)) drop-shadow(0 2px 30px rgba(215,178,115,.16))}
+}
+@media(max-width:860px){.hof-trophy{transform:translate(-16%,-14%)}}
+
+/* ── SOCCER 라벨 ── */
+#home-title .home-sport{display:flex;align-items:center;gap:14px;
+ font-family:var(--pg-sans);font-weight:500;font-size:clamp(10px,.84vw,13px);
+ letter-spacing:.52em;text-indent:.52em;color:var(--pg-gold);margin-top:clamp(8px,1.4vh,20px)}
+#home-title .home-sport::after{content:'';display:block;flex:1 1 auto;max-width:200px;height:1px;
+ background:linear-gradient(90deg,var(--pg-hair),transparent)}
+
+/* ── 분류 3줄 ── */
+.entry-grid{border-top:1px solid var(--pg-hair2)}
+.entry-card{border-bottom:1px solid var(--pg-hair2);gap:clamp(14px,1.6vw,26px);
+ transition:background .45s cubic-bezier(.2,.7,.2,1)}
+.entry-card:first-of-type{border-top:0}
+.entry-card::before{font-family:var(--pg-sans);font-weight:500;font-size:9.5px;letter-spacing:.36em;
+ color:var(--pg-mid);width:clamp(34px,3vw,48px);transition:color .35s}
+.entry-card-title{font-family:var(--pg-serif);font-weight:400;letter-spacing:.1em;
+ font-size:clamp(24px,2.5vw,40px);line-height:1;
+ background:linear-gradient(176deg,var(--pg-cream),#efe2cb 58%,var(--pg-gold));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .35s}
+.entry-card::after{content:'';flex:0 0 auto;width:clamp(26px,3vw,46px);height:1px;background:var(--pg-mid);
+ position:relative;opacity:.55;transition:width .45s cubic-bezier(.2,.7,.2,1),opacity .35s,background .35s}
+.entry-card:is(:hover,:focus-visible){background:linear-gradient(90deg,rgba(215,178,115,.09),transparent 72%)}
+.entry-card:is(:hover,:focus-visible)::before{color:var(--pg-light)}
+.entry-card:is(:hover,:focus-visible) .entry-card-title{transform:translateX(10px);filter:brightness(1.1)}
+.entry-card:is(:hover,:focus-visible)::after{width:clamp(44px,5vw,82px);opacity:1;background:var(--pg-light)}
+
+/* ── 화면 전환: 붉은 벨벳 → 금빛 솔기 ── */
+.stage-curtain__half{background:linear-gradient(180deg,#120a07 0%,#0a0504 46%,#070403 100%)!important;
+ border-bottom:0!important;box-shadow:inset 0 0 120px rgba(0,0,0,.75)!important}
+.stage-curtain__half:first-child{border-right:1px solid rgba(240,217,166,.55)!important;
+ box-shadow:inset 0 0 120px rgba(0,0,0,.75),6px 0 40px rgba(215,178,115,.14)!important}
+.stage-curtain__half:last-child{border-left:1px solid rgba(240,217,166,.3)!important;
+ box-shadow:inset 0 0 120px rgba(0,0,0,.75),-6px 0 40px rgba(215,178,115,.1)!important}
+
+/* ── 유니폼 액자 ── */
+#board .jersey,#board.single .uniform-group .jersey{
+ border:1px solid transparent!important;border-radius:0!important;
+ background:linear-gradient(180deg,rgba(38,26,17,.72),rgba(14,9,7,.9)) padding-box,
+  linear-gradient(165deg,rgba(240,217,166,.55),rgba(168,124,60,.16) 48%,rgba(240,217,166,.4)) border-box!important;
+ box-shadow:0 14px 30px rgba(0,0,0,.52),inset 0 0 44px rgba(0,0,0,.4)!important;
+ transition:box-shadow .4s,transform .4s cubic-bezier(.2,.7,.2,1)!important}
+#board .jersey::before,#board.single .uniform-group .jersey::before{
+ content:''!important;display:block!important;position:absolute;inset:6px;border:1px solid rgba(240,217,166,.2)!important;
+ background:none!important;mask:none!important;-webkit-mask:none!important;pointer-events:none;z-index:1}
+#board .jersey:hover{transform:translateY(-4px)!important;
+ box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 26px rgba(215,178,115,.12),inset 0 0 44px rgba(0,0,0,.35)!important}
+#board .jersey img{position:relative;z-index:2}
+.row-label{font-family:var(--pg-serif)!important;font-weight:400!important;letter-spacing:.12em!important;
+ color:var(--pg-light)!important}
+
+/* ── 선수 팝업 ── */
+#player-dialog,#team-dialog{border-radius:0!important;border:1px solid var(--pg-hair)!important;
+ background:#0b0706!important;box-shadow:0 40px 120px rgba(0,0,0,.72)!important}
+#player-dialog::backdrop,#team-dialog::backdrop{background:rgba(6,3,2,.82);backdrop-filter:blur(8px)}
+#player-dialog .player-visual{position:relative;
+ background:radial-gradient(ellipse 58% 48% at 50% 30%,rgba(215,178,115,.17),transparent 68%),
+  linear-gradient(180deg,#171009 0%,#0d0806 56%,#080504 100%)}
+#player-dialog .player-visual::after{content:'';position:absolute;left:8%;right:8%;bottom:7%;height:14px;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(215,178,115,.2),transparent 70%);pointer-events:none}
+#player-dialog #selected-uniform{position:relative;z-index:2;
+ filter:drop-shadow(0 22px 30px rgba(0,0,0,.6))}
+#player-dialog .player-visual h2{font-family:var(--pg-serif);font-weight:400;letter-spacing:.06em;
+ background:linear-gradient(176deg,var(--pg-cream),var(--pg-gold));-webkit-background-clip:text;
+ background-clip:text;color:transparent}
+#player-dialog .player-information{background:linear-gradient(180deg,#0e0907,#0a0605);
+ border-left:1px solid var(--pg-hair2)}
+#player-dialog .player-information h3{font-family:var(--pg-sans);font-weight:500;font-size:9.5px;
+ letter-spacing:.34em;text-transform:uppercase;color:var(--pg-mid)}
+#close-player,#close-team{border-radius:0;border:1px solid var(--pg-hair);background:transparent;
+ color:var(--pg-light);transition:background .3s,color .3s}
+#close-player:hover,#close-team:hover{background:rgba(215,178,115,.12)}
+
+/* ── 팝업 비주얼 · 툴바 · 플로팅 버튼 ── */
+#player-dialog .player-visual{border-radius:0!important;padding:26px 22px 22px!important;
+ background:radial-gradient(ellipse 60% 44% at 50% 26%,rgba(215,178,115,.18),transparent 66%),
+  linear-gradient(180deg,#191109 0%,#0e0806 58%,#080504 100%)!important}
+#player-dialog .player-visual::before{background:radial-gradient(ellipse 34% 52% at 50% 6%,
+  rgba(255,238,205,.2),rgba(215,178,115,.05) 46%,transparent 74%)!important;
+ filter:blur(16px)!important;opacity:1!important;transform:none!important;inset:0!important}
+#player-dialog .player-visual::after{background:
+  radial-gradient(ellipse 40% 7% at 50% 83%,rgba(215,178,115,.26),transparent 72%)!important;opacity:1!important}
+#player-dialog .player-visual>img{border-radius:0!important;
+ box-shadow:0 20px 34px rgba(0,0,0,.62)!important;outline:1px solid rgba(240,217,166,.22);outline-offset:6px}
+#player-dialog .player-visual h2{font-size:clamp(19px,1.7vw,24px)!important;letter-spacing:.02em!important;
+ color:var(--pg-cream)!important;-webkit-text-fill-color:var(--pg-cream)!important;margin:16px 0 2px!important}
+#player-dialog .player-information{padding-top:26px}
+#player-dialog #selected-skills{color:#cbbda9}
+
+.collection-toolbar{border-top:1px solid var(--pg-hair2)}
+.modes button,.view-modes button{border-radius:0!important;background:transparent!important;
+ border:1px solid var(--pg-hair)!important;color:#a3927e!important;
+ font-family:var(--pg-sans)!important;font-size:9px!important;font-weight:500!important;
+ letter-spacing:.26em!important;padding:10px 16px!important;transition:color .3s,background .3s,border-color .3s}
+.modes button:hover,.view-modes button:hover{color:var(--pg-light)!important;border-color:var(--pg-gold)!important}
+.modes button[aria-pressed=true],.view-modes button[aria-pressed=true]{
+ background:linear-gradient(180deg,var(--pg-light),var(--pg-gold))!important;border-color:var(--pg-gold)!important;
+ color:#140c06!important}
+a.back{border-radius:0!important;background:rgba(12,7,5,.9)!important;border:1px solid var(--pg-hair)!important;
+ color:var(--pg-light)!important;font-family:var(--pg-sans)!important;font-size:10px!important;
+ letter-spacing:.24em!important;backdrop-filter:blur(8px)}
+@media(max-width:860px){
+ header nav{gap:13px}
+ header nav a{font-size:8.5px;letter-spacing:.2em;white-space:nowrap}
+ header .brand{gap:9px;padding:12px 0}
+ header .brand .brand-sport{padding-left:9px;letter-spacing:.34em!important;text-indent:.34em}
+ body[data-view="home"] header{background:linear-gradient(180deg,rgba(9,5,4,.82),rgba(9,5,4,.3) 70%,transparent)}
+}
+
+.stage-curtain{display:none!important}
+
+/* ── 트로피: 공은 ll 옆, 받침은 f 라인 위 ── */
+@media(min-width:861px){.hof-trophy{transform:translate(-112%,-47%)}}
+@media(max-width:860px){.hof-trophy{transform:translate(-26%,-20%)}}
+
+/* ── 포지션 / 플레이 투 런 : 세그먼트 컨트롤 ── */
+.collection-toolbar .modes{display:inline-flex;gap:0;padding:3px;
+ border:1px solid rgba(214,196,164,.22);background:rgba(255,248,236,.03);backdrop-filter:blur(6px)}
+.collection-toolbar .modes button,.view-modes button{border:0!important;background:transparent!important;
+ border-radius:0!important;padding:11px 20px!important;font-size:9px!important;letter-spacing:.28em!important;
+ color:#9a8f7e!important;position:relative;transition:color .32s}
+.collection-toolbar .modes button:hover{color:#efe3cc!important;background:transparent!important}
+.collection-toolbar .modes button[aria-pressed=true]{color:#15100a!important;
+ background:linear-gradient(180deg,#f3e6ca,#d9c091 62%,#c4a977)!important;
+ box-shadow:0 2px 14px rgba(224,200,152,.22)}
+
+/* ── 유니폼 액자: 차가운 슬레이트 + 브라스 헤어라인 ── */
+#board .jersey,#board.single .uniform-group .jersey{
+ border:1px solid transparent!important;border-radius:0!important;
+ background:
+  radial-gradient(ellipse 72% 34% at 50% 104%,rgba(226,201,152,.14),transparent 70%),
+  linear-gradient(168deg,#1a212b 0%,#121822 42%,#080b10 100%) padding-box,
+  linear-gradient(160deg,rgba(232,212,170,.5),rgba(120,104,78,.14) 46%,rgba(232,212,170,.34)) border-box!important;
+ box-shadow:0 16px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)!important;
+ overflow:hidden!important;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s!important}
+#board .jersey::before,#board.single .uniform-group .jersey::before{
+ content:''!important;display:block!important;position:absolute;inset:0!important;border:0!important;
+ background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.055) 42%,transparent 52%)!important;
+ mask:none!important;-webkit-mask:none!important;pointer-events:none;z-index:1}
+#board .jersey::after{box-shadow:none}
+#board .jersey:hover{transform:translateY(-6px)!important;
+ box-shadow:0 26px 46px rgba(0,0,0,.62),0 0 30px rgba(226,201,152,.14)!important}
+#board .jersey img{position:relative;z-index:2;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+
+/* ── 선수 팝업: 조명 제거, 슬레이트 그라데이션 ── */
+#player-dialog .player-visual{border-radius:0!important;padding:30px 26px 24px!important;
+ background:
+  radial-gradient(ellipse 64% 40% at 50% 44%,rgba(226,201,152,.1),transparent 68%),
+  linear-gradient(168deg,#1b2330 0%,#121823 46%,#070a0e 100%)!important}
+#player-dialog .player-visual::before{content:''!important;position:absolute!important;inset:0!important;
+ border:0!important;background:linear-gradient(118deg,transparent 32%,rgba(255,255,255,.05) 44%,transparent 54%)!important;
+ filter:none!important;opacity:1!important;transform:none!important;z-index:1!important}
+#player-dialog .player-visual{box-shadow:inset 0 0 0 1px rgba(232,212,170,.1),
+ inset 0 0 60px rgba(0,0,0,.45)!important}
+#player-dialog .player-visual::after{content:''!important;position:absolute!important;
+ left:14%!important;right:14%!important;bottom:16%!important;top:auto!important;height:18px!important;
+ background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(226,201,152,.22),transparent 72%)!important;
+ opacity:1!important;z-index:1!important}
+#player-dialog .player-visual>img{position:relative;z-index:2;border-radius:0!important;outline:0!important;
+ box-shadow:0 24px 40px rgba(0,0,0,.6)!important}
+#player-dialog .player-visual>div{position:relative;z-index:2}
+#player-dialog .player-visual h2{color:#f3e6ca!important;-webkit-text-fill-color:#f3e6ca!important}
+
+
+/* ── 전환: 크로스 디졸브 + 미세 스케일 ── */
+@keyframes hofVtOut{to{opacity:0;transform:scale(.988)}}
+@keyframes hofVtIn{from{opacity:0;transform:scale(1.014) translateY(12px)}}
+html.hof-vt::view-transition-old(root){animation:hofVtOut .36s cubic-bezier(.4,0,1,1) both}
+html.hof-vt::view-transition-new(root){animation:hofVtIn .62s cubic-bezier(.16,.84,.26,1) both}
+html.hof-vt::view-transition-group(root){animation-duration:.62s}
+body.hof-fade main{opacity:0;transform:scale(.99);transition:opacity .3s ease,transform .3s ease}
+body.hof-entering main>section:not([hidden]){animation:hofRise .68s cubic-bezier(.16,.84,.26,1) both}
+@keyframes hofRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ── 상단바: 페이지 톤에 녹아들게 ── */
+body:not([data-view="home"]) header{
+ background:linear-gradient(180deg,rgba(26,11,9,.94) 0%,rgba(22,9,8,.72) 62%,rgba(18,7,6,0) 100%)!important;
+ border-bottom:0!important;backdrop-filter:blur(12px) saturate(1.05)}
+body[data-view="home"] header{background:linear-gradient(180deg,rgba(20,8,7,.72),rgba(20,8,7,.18) 68%,transparent)!important}
+header nav a{color:#9c8b78}
+header nav a[aria-current="page"]{color:#efe2c8}
+header nav a[aria-current="page"]::after{background:linear-gradient(90deg,transparent,#c8a96f,transparent)}
+
+/* ── 툴바: 상단바 메뉴와 같은 언어 ── */
+.collection-toolbar{border-top:1px solid rgba(200,169,111,.12)}
+.collection-toolbar .modes{display:inline-flex;gap:clamp(16px,2.4vw,34px);padding:0;border:0;background:none;
+ backdrop-filter:none}
+.collection-toolbar .modes button,.view-modes button{position:relative;border:0!important;background:none!important;
+ border-radius:0!important;padding:9px 0!important;font-family:var(--pg-sans)!important;font-weight:500!important;
+ font-size:9.5px!important;letter-spacing:.3em!important;text-transform:uppercase;color:#9c8b78!important;
+ box-shadow:none!important;transition:color .3s}
+.collection-toolbar .modes button:hover{color:#efe2c8!important}
+.collection-toolbar .modes button[aria-pressed=true]{color:#efe2c8!important;background:none!important}
+.collection-toolbar .modes button[aria-pressed=true]::after{content:'';position:absolute;left:0;right:0;bottom:0;
+ height:1px;background:linear-gradient(90deg,transparent,#c8a96f,transparent)}
+
+/* ── 팝업: 유니폼과 이름 중앙 정렬 ── */
+#player-dialog .player-visual{display:grid!important;grid-template-rows:minmax(0,1fr) auto;justify-items:center!important;
+ align-items:center!important;text-align:center;gap:clamp(12px,2vh,22px)}
+#player-dialog .player-visual>img{grid-row:1;min-height:0;align-self:center!important;justify-self:center!important;
+ height:auto!important;max-height:100%!important;max-width:76%!important;margin:0!important;position:relative;
+ top:0!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
+#player-dialog .player-visual>div{grid-row:2;position:static!important;top:auto!important;margin:0!important;
+ width:100%;text-align:center;z-index:2}
+#player-dialog .player-visual h2{text-align:center;margin:0!important}
+
+/* ── 제목과 트로피 사이 간격 ── */
+@media(min-width:861px){.hof-trophy{transform:translate(-96%,-47%)}}
+@media(max-width:860px){
+ .hof-trophy{flex:0 0 30%;margin:11% 0 0 -1%;transform:translate(-14%,-26%)}
+ .hof-wm{max-height:42svh}
+ /* 배경 삼각형을 더 넓게 */
+ body[data-view="home"]{background-size:150% auto,cover!important;background-position:-16vw -10vw,center!important}
+ body:not([data-view="home"]){background-size:cover}
+}
+/* ── 모바일 팝업: 원래 구조(왼쪽 이름 · 오른쪽 유니폼 · 아래 전체가 스킬) ── */
+@media(max-width:600px){
+ #player-dialog .player-panel{display:flex!important;flex-direction:column!important;height:84svh!important}
+ #player-dialog .player-visual{display:grid!important;
+  grid-template-columns:minmax(0,1fr) 112px!important;grid-template-rows:minmax(0,1fr)!important;
+  flex:0 0 206px!important;height:206px!important;min-height:206px!important;
+  padding:18px 18px!important;gap:16px!important;
+  align-items:center!important;justify-items:stretch!important;text-align:left!important}
+ #player-dialog .player-visual>img{grid-column:2!important;grid-row:1!important;
+  width:100%!important;height:94%!important;max-width:100%!important;max-height:94%!important;
+  object-fit:contain!important;align-self:center!important;justify-self:center!important;margin:0!important}
+ #player-dialog .player-visual>div{grid-column:1!important;grid-row:1!important;
+  width:auto!important;align-self:center!important;justify-self:start!important;text-align:left!important}
+ #player-dialog .player-visual h2{text-align:left!important;font-size:21px!important;line-height:1.2!important}
+ #player-dialog .player-visual .panel-eyebrow{text-align:left!important}
+ #player-dialog .player-visual::after{left:auto!important;right:14px!important;width:96px!important;bottom:12px!important}
+ #player-dialog .player-information{flex:1 1 auto!important;min-height:0!important;padding:22px 16px 12px!important}
+}
+
+/* ═══ 트로피를 워드마크 기준 비율로 고정 (PC·모바일 동일 배치) ═══ */
+.hof-hero{display:block!important;align-self:center}
+#home-title{flex:none!important;width:100%!important;display:block!important}
+.hof-wmwrap{position:relative;display:block;line-height:0;
+ width:min(100%, calc(70svh * 1.166))}
+.hof-wm{display:block;width:100%!important;height:auto!important;max-height:none!important;max-width:none!important}
+.hof-trophy{position:absolute!important;left:72.8%!important;top:14.8%!important;height:49.5%!important;
+ width:auto!important;margin:0!important;transform:none!important;flex:none!important;z-index:3;line-height:0}
+.hof-trophy img{display:block;height:100%!important;width:auto!important;max-height:none!important;
+ max-width:none!important;
+ filter:drop-shadow(0 22px 34px rgba(0,0,0,.7)) drop-shadow(0 2px 26px rgba(190,156,96,.14))}
+@media(max-width:860px){
+ .hof-trophy{left:72.8%!important;top:14.8%!important;height:49.5%!important;transform:none!important}
+ .hof-wmwrap{width:min(100%, calc(42svh * 1.166))}
+}
+
+/* ── PLAY TO LEARN(시그니처) 모드에서도 같은 액자 ── */
+#board.single .jersey,#board.signature .jersey,#board.single.signature .jersey,
+#board.single .uniform-group .jersey,#board.single.signature .uniform-group .jersey{
+ border:1px solid transparent!important;border-radius:0!important;
+ background:
+  radial-gradient(ellipse 72% 34% at 50% 104%,rgba(226,201,152,.14),transparent 70%),
+  linear-gradient(168deg,#1a212b 0%,#121822 42%,#080b10 100%) padding-box,
+  linear-gradient(160deg,rgba(232,212,170,.5),rgba(120,104,78,.14) 46%,rgba(232,212,170,.34)) border-box!important;
+ box-shadow:0 16px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)!important}
+#board.single .jersey::before,#board.signature .jersey::before,#board.single.signature .jersey::before,
+#board.single .uniform-group .jersey::before,#board.single.signature .uniform-group .jersey::before{
+ content:''!important;display:block!important;position:absolute;inset:0!important;border:0!important;
+ background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.055) 42%,transparent 52%)!important;
+ mask:none!important;-webkit-mask:none!important;pointer-events:none;z-index:1}
+
+/* Use the exact same background for the cover and every destination page. */
+:root{--hof-page-background:radial-gradient(ellipse 105% 110% at 28% 12%,#39100f 0%,#20090b 38%,#100607 72%,#080405 100%)}
+.hof-page-cover{position:fixed;inset:0;z-index:1000;pointer-events:auto;background-color:#080405;background-image:var(--hof-page-background);background-size:cover;background-position:left top;clip-path:inset(0 0 100% 0);will-change:clip-path}
+.hof-page-cover[hidden]{display:none}
+body.hof-covering{overflow:hidden}
+body.hof-arriving>header,body.hof-arriving>main,body.hof-arriving>a.back{opacity:0}
+
+/* Preserve basketball layouts and apply the shared soccer palette. */
+:root{--ink:#eee5d7;--muted:#a3927e;--line:rgba(215,178,115,.2);--gold:#d7b273;--accent:#d7b273}
+body{font-family:var(--pg-sans);color:var(--ink)}
+h1,h2,h3,.brand,.archive-title{font-family:var(--pg-serif)}
+.entry-grid{height:auto;grid-template-rows:none}
+.entry-card{height:auto}
+.card-role{color:#ad9c83}
+.card-name{color:#eee5d7}
+#player-dialog .player-visual::before{clip-path:none!important}
+#player-dialog .uniform-art{z-index:2;box-shadow:0 24px 40px rgba(0,0,0,.6);filter:none}
+#player-dialog #selected-uniform{width:100%;height:100%;object-fit:fill;box-shadow:none!important;outline:0}
+#player-dialog .player-visual h2{position:absolute;bottom:24px;left:18px;right:18px}
+#team-dialog{color:var(--ink)}
+#selected-team-name,#team-cap-panel h3{color:var(--pg-light);font-family:var(--pg-serif)}
+#close-team{border:1px solid var(--pg-hair);border-radius:0;background:transparent;color:var(--pg-light)}
+#team-cap-panel{border-color:var(--pg-hair2)}
+#team-cap-panel .cap-image{background:rgba(215,178,115,.04)}
+.team-toolbar .modes button{font-family:var(--pg-sans)}
+@media(max-width:800px){
+ #player-dialog .player-visual{display:grid!important;grid-template-columns:minmax(0,1fr) 80px!important;min-height:150px!important;padding:18px!important;gap:14px!important}
+ #player-dialog .player-visual .uniform-art{grid-column:2;grid-row:1;width:80px;height:120px;aspect-ratio:2/3;align-self:center;justify-self:center;transform:none;position:relative;left:auto;top:auto}
+ #player-dialog .player-visual h2{position:static!important;grid-column:1;grid-row:1;text-align:left;font-size:21px!important}
+ #player-dialog .player-information{border-left:0;padding:22px 16px 12px}
+ #player-dialog .player-visual::after{left:auto!important;right:14px!important;width:96px!important;bottom:12px!important}
+}
+
+@media(min-width:801px){
+ #player-dialog .player-visual>.uniform-art{position:absolute!important;left:50%!important;top:50%!important;bottom:auto!important;right:auto!important;transform:translate(-50%,-50%)!important;height:min(62%,340px)!important;width:auto!important;aspect-ratio:2/3!important;max-width:82%!important}
+}
+@media(max-width:800px){#player-dialog .player-visual>.uniform-art{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:80px!important;height:120px!important}}
+
+@media(max-width:800px){
+ #player-dialog .player-visual{grid-template-columns:minmax(0,1fr) 112px!important;grid-template-rows:1fr!important;min-height:206px!important;height:206px!important;flex:0 0 206px!important}
+ #player-dialog .player-visual>.uniform-art{grid-column:2!important;grid-row:1!important;width:112px!important;height:168px!important}
+}
+
+.entry-grid{align-items:stretch}
+.entry-card{width:100%;text-align:left}
+.entry-card-title{text-align:left}
+@media(min-width:801px){#player-dialog .player-visual>.uniform-art{width:min(210px,20vw)!important;height:auto!important;aspect-ratio:2/3!important}}
+
+@media(min-width:801px){
+ #player-dialog .player-visual{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:24px!important}
+ #player-dialog .player-visual>.uniform-art{position:relative!important;inset:auto!important;transform:none!important;flex:0 0 auto!important;width:210px!important;height:315px!important;max-width:82%!important}
+ #player-dialog .player-visual>h2{position:static!important;inset:auto!important;flex:0 0 auto!important;width:100%!important;text-align:center!important;margin:0!important}
+}
