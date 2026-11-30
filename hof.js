@@ -5,7 +5,7 @@
     var t=document.getElementById('home-title');
     if(!home||!t||home.querySelector('.hof-hero'))return;
     t.innerHTML='<span class="hof-wmwrap">'+
-                  '<svg class="hof-wm" viewBox="0 0 836 717" role="img" aria-label="Hall of Fame"><image href="assets/hof-wordmark-restored.png?v=g2" x="-85.27" y="-11.59" width="1023.27" height="741.62" preserveAspectRatio="none"/></svg>'+
+                  '<svg class="hof-wm" viewBox="0 0 836 717" role="img" aria-label="Hall of Fame"><image href="assets/hof-wordmark-restored.png?v=g4" x="-85.27" y="-11.59" width="1023.27" height="741.62" preserveAspectRatio="none"/></svg>'+
                   '<span class="hof-trophy"><img src="assets/basket-trophy-cutout.png" alt="" aria-hidden="true"></span>'+
                 '</span>'+
                 '<small class="home-sport">BASKET BALL</small>';
