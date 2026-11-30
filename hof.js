@@ -65,7 +65,7 @@
         cover.hidden=true;
         var targets=[document.querySelector('header'),document.querySelector('main'),document.querySelector('a.back')].filter(Boolean);
         await Promise.all(targets.map(function(target){
-          return animate(target,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],
+          return animate(target,[{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'translateY(0)'}],
             {duration:480,easing:'cubic-bezier(.2,.7,.2,1)'});
         }));
         var section=document.querySelector(destination);
