@@ -509,3 +509,6 @@ h1,h2,h3,.brand,.archive-title{font-family:var(--pg-serif)}
 #player-dialog #selected-skills{
  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15px,#000 calc(100% - 20px),transparent 100%);
          mask-image:linear-gradient(180deg,transparent 0,#000 15px,#000 calc(100% - 20px),transparent 100%)}
+
+/* Move the complete title/trophy composition, preserving its internal spacing. */
+@media(min-width:861px){#home .hof-hero{transform:translate(clamp(0px,calc(100vw - 1100px),14vw),-8svh)}}
