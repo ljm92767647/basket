@@ -480,3 +480,16 @@ h1,h2,h3,.brand,.archive-title{font-family:var(--pg-serif)}
  #player-dialog .player-visual{--beam-x:calc(100% - 70px)}
  #player-dialog .player-visual::before{clip-path:polygon(calc(var(--beam-x) - 20px) 0,calc(var(--beam-x) + 20px) 0,calc(var(--beam-x) + 86px) 100%,calc(var(--beam-x) - 86px) 100%)!important}
 }
+
+
+/* ── 제목·트로피 그림자: 크기에 비례시켜 작은 화면에서 뿌옇게 번지지 않게 ── */
+.hof-wm{filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))!important}
+.hof-trophy img{filter:drop-shadow(0 14px 22px rgba(0,0,0,.6)) drop-shadow(0 1px 10px rgba(190,156,96,.10))!important}
+@media(min-width:861px){
+ .hof-wm{filter:drop-shadow(0 10px 26px rgba(0,0,0,.52))!important}
+ .hof-trophy img{filter:drop-shadow(0 20px 30px rgba(0,0,0,.66)) drop-shadow(0 2px 18px rgba(190,156,96,.12))!important}
+}
+@media(max-width:860px){
+ .hof-wm{filter:drop-shadow(0 3px 9px rgba(0,0,0,.46))!important}
+ .hof-trophy img{filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))!important}
+}
