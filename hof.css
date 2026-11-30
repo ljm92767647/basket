@@ -493,3 +493,19 @@ h1,h2,h3,.brand,.archive-title{font-family:var(--pg-serif)}
  .hof-wm{filter:drop-shadow(0 3px 9px rgba(0,0,0,.46))!important}
  .hof-trophy img{filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))!important}
 }
+ .hof-trophy img,.hof-trophy .hof-trophy-art{filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))!important}
+}
+
+/* ── 설명이 긴 선수(아자르 등)에서 팝업이 밖으로 밀려 잘리지 않게 ── */
+#player-dialog .player-panel{overflow:hidden}
+#player-dialog .player-visual{min-height:0!important;min-width:0!important}
+#player-dialog .player-information{min-height:0!important;min-width:0!important;overflow:hidden}
+#player-dialog #selected-skills{flex:1 1 auto!important;min-height:0!important;
+ overflow-y:auto!important;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:rgba(205,178,126,.34) transparent}
+#player-dialog #selected-skills::-webkit-scrollbar{width:6px}
+#player-dialog #selected-skills::-webkit-scrollbar-thumb{background:rgba(205,178,126,.34);border-radius:3px}
+#player-dialog #selected-skills::-webkit-scrollbar-track{background:transparent}
+#player-dialog #selected-skills{
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15px,#000 calc(100% - 20px),transparent 100%);
+         mask-image:linear-gradient(180deg,transparent 0,#000 15px,#000 calc(100% - 20px),transparent 100%)}
