@@ -512,3 +512,8 @@ h1,h2,h3,.brand,.archive-title{font-family:var(--pg-serif)}
 
 /* Move the complete title/trophy composition, preserving its internal spacing. */
 @media(min-width:861px){#home .hof-hero{transform:translateX(max(0px,calc(clamp(0px,calc(100vw - 1100px),14vw) - 90px)))}}
+
+/* Mobile dialog close controls: no selected outline or square frame. */
+@media(max-width:860px){
+ :is(#close-player,#close-club,#close-team){border-color:transparent!important;outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+}
