@@ -9,7 +9,7 @@
      · 모바일: 13~16s */
 (function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var MOBILE='(max-aspect-ratio:1/1),(max-width:860px)', PEAK=.28, pool=[], k=0, timer, lastAng=null;
+  var MOBILE='(max-aspect-ratio:1/1),(max-width:860px)', PEAK=.3, pool=[], k=0, timer, lastAng=null;
   function R(a,b){return a+Math.random()*(b-a);}
   function cfg(){ return matchMedia(MOBILE).matches ? {life:[13000,16000],every:.36,d:[.75,1.05]} : {life:[16000,20000],every:.34,d:[.5,.72]}; }
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
@@ -18,8 +18,11 @@
     b.getAnimations().forEach(function(a){a.cancel();});
     var ang; do{ang=R(0,6.283);}while(lastAng!==null&&Math.abs(Math.atan2(Math.sin(ang-lastAng),Math.cos(ang-lastAng)))<.8); lastAng=ang;
     var ux=Math.cos(ang), uy=Math.sin(ang), px=-uy, py=ux;
-    var sx=W*(.5+R(-.35,.35))-ux*W*R(.15,.35), sy=H*(.5+R(-.35,.35))-uy*H*R(.15,.35);
-    var dist=Math.hypot(W,H)*R(.75,1.05), bend=R(-.3,.3)*dist, wob=R(.04,.08)*L, ph=R(0,6.283);
+    var dist=Math.hypot(W,H)*R(.75,1.05);
+    // 흐름의 중간 지점을 먼저 정한다. 웹(가로 화면)은 트로피가 있는 왼쪽보다 비어 있는 오른쪽을 지나는 빛이 더 많도록
+    var mob=matchMedia(MOBILE).matches, mx=mob?R(.2,.8):(Math.random()<.72?R(.5,.92):R(.15,.6)), my=R(.2,.8);
+    var sx=mx*W-ux*dist*.5, sy=my*H-uy*dist*.5;
+    var bend=R(-.3,.3)*dist, wob=R(.04,.08)*L, ph=R(0,6.283);
     var D=R(c.d[0],c.d[1])*L, life=R(c.life[0],c.life[1]);
     var a0=R(.6,1.6), a1=R(.6,1.7), a2=R(.6,1.6);                  // 가로세로 비율이 흐르며 변함
     var N=14, frames=[];
@@ -28,7 +31,7 @@
       var cx=sx+ux*dist*m+px*(bend*4*m*(1-m))+Math.sin(ph+t*5.2)*wob, cy=sy+uy*dist*m+py*(bend*4*m*(1-m))+Math.cos(ph+t*4.3)*wob;
       var grow=.35+.65*Math.sin(Math.min(t/.55,1)*Math.PI/2), ar=t<.5?a0+(a1-a0)*t*2:a1+(a2-a1)*(t-.5)*2;
       var w=D*grow*Math.sqrt(ar), h=D*grow/Math.sqrt(ar);
-      var op=PEAK*Math.pow(Math.sin(Math.PI*t),1.35);              // 0 에서 서서히 → 정점 → 서서히 0
+      var e=Math.min(t/.28,1,(1-t)/.3), op=PEAK*e*e*(3-2*e);        // 0 에서 서서히 → 오래 머무름 → 서서히 0
       var pos=(cx-w/2).toFixed(1)+'px '+(cy-h/2).toFixed(1)+'px', sz=w.toFixed(1)+'px '+h.toFixed(1)+'px';
       frames.push({offset:t,opacity:op,maskPosition:pos,webkitMaskPosition:pos,maskSize:sz,webkitMaskSize:sz});
     }
