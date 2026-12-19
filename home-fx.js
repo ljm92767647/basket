@@ -2,7 +2,7 @@
    - body 에 고정 레이어로 한 번만 붙여 모든 화면에서 내용 뒤에 계속 보이고, 화면 이동 때 다시 시작하지 않는다
    - 빛 하나의 일생: 화면 안 무작위 자리에서 서서히 생겨나 커지며 → 한 방향으로 천천히 흘러가 → 그 방향 화면 밖으로 완전히 빠져나가며 사라진다
      (화면 한가운데서 꺼지거나 방향을 바꾸지 않는다)
-   - 앞의 빛이 화면 밖으로 완전히 빠져나간 뒤 1초 동안 빛이 없다가, 떨어진 다른 무작위 자리에서 다른 방향으로 다음 빛이 생겨난다
+   - 앞의 빛이 화면 밖으로 완전히 빠져나간 뒤 0.4초 동안 빛이 없다가, 떨어진 다른 무작위 자리에서 다른 방향으로 다음 빛이 생겨난다
    - 가장자리가 완전히 번지는 빛이 흐르며 가로세로 비율이 계속 변해 모양이 고정되지 않는다
    - 밝기는 처음 대각선 스윕과 같은 수준(무늬 30%, 금빛 9%)
    - 웹(가로 화면)은 비어 있는 오른쪽에서 생겨나는 빛이 더 많다
@@ -49,7 +49,7 @@
       frames.push({offset:t,opacity:op,maskPosition:pos,webkitMaskPosition:pos,maskSize:sz,webkitMaskSize:sz});
     }
     b.animate(frames,{duration:life,easing:'linear'});
-    clearTimeout(timer); timer=setTimeout(spawn,life+1000);            // 완전히 빠져나간 뒤 1초 쉬고 다음 빛
+    clearTimeout(timer); timer=setTimeout(spawn,life+400);             // 완전히 빠져나간 뒤 0.4초 쉬고 다음 빛
   }
   function boot(){
     var el=document.createElement('div');el.className='fx-sweep';el.setAttribute('aria-hidden','true');
