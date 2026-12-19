@@ -557,3 +557,15 @@ html body[data-view]>header{padding-right:max(5vw,26px)!important}
 @media(max-height:510px) and (max-aspect-ratio:6/5){#cup{width:32dvh}#home .entry-card-title{font-size:4dvh}#home .entry-card{padding:1dvh 0}}
 @media(max-aspect-ratio: 3/5){#home .medallion{top:8dvh;gap:3dvh}#cup{width:min(80vw,42dvh)}#home .entry-grid{bottom:9dvh}}
 #player-dialog .player-information{background:#0d0e13!important}
+
+/* 첫 화면 깜빡임 방지: hof.js 가 새 제목(svg.lettering)을 그려 넣기 전까지는
+   정적 HTML 의 옛 제목·메뉴를 그리지 않는다(:has 미지원 브라우저는 종전대로 표시) */
+#home:not(:has(#home-title svg.lettering)){visibility:hidden}
+
+/* 모바일 TEAMS(NBA·NFL·MLB): 화면 끝에서 당기거나 버튼을 누를 때 생기는
+   브라우저 기본 하늘색 표시(오버스크롤 글로우·탭 하이라이트·포커스 링)를 끈다 */
+@media (max-aspect-ratio:1/1),(max-width:860px){
+html:has(body[data-view=clubs]),body[data-view=clubs]{overscroll-behavior-y:none}
+#clubs :is(button,a),.team-toolbar .modes button{-webkit-tap-highlight-color:transparent}
+#clubs :is(button,a):focus:not(:focus-visible),.team-toolbar .modes button:focus:not(:focus-visible){outline:none;box-shadow:none}
+}
