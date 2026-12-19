@@ -2,16 +2,16 @@
    - body 에 고정 레이어로 한 번만 붙여 모든 화면에서 내용 뒤에 계속 보이고, 화면 이동 때 다시 시작하지 않는다
    - 빛 하나의 일생: 화면 안 무작위 자리에서 서서히 생겨나 커지며 → 한 방향으로 천천히 흘러가 → 그 방향 화면 밖으로 완전히 빠져나가며 사라진다
      (화면 한가운데서 꺼지거나 방향을 바꾸지 않는다)
-   - 다음 빛은 앞의 빛이 빠져나가는 도중, 앞의 빛과 떨어진 다른 무작위 자리에서 다른 방향으로 생겨난다
+   - 앞의 빛이 화면 밖으로 완전히 빠져나간 뒤 1초 동안 빛이 없다가, 떨어진 다른 무작위 자리에서 다른 방향으로 다음 빛이 생겨난다
    - 가장자리가 완전히 번지는 빛이 흐르며 가로세로 비율이 계속 변해 모양이 고정되지 않는다
    - 밝기는 처음 대각선 스윕과 같은 수준(무늬 30%, 금빛 9%)
    - 웹(가로 화면)은 비어 있는 오른쪽에서 생겨나는 빛이 더 많다
-     · 흐르는 속도: 웹 초당 약 105px, 모바일 초당 약 70px */
+     · 흐르는 속도: 웹 초당 약 147px, 모바일 초당 약 98px */
 (function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var MOBILE='(max-aspect-ratio:1/1),(max-width:860px)', PEAK=.3, pool=[], k=0, timer, lastAng=null;
   function R(a,b){return a+Math.random()*(b-a);}
-  function cfg(){ return matchMedia(MOBILE).matches ? {speed:70,d:[.75,1.0],next:[.42,.52]} : {speed:105,d:[.6,.8],next:[.36,.44]}; }
+  function cfg(){ return matchMedia(MOBILE).matches ? {speed:98,d:[.75,1.0]} : {speed:147,d:[.6,.8]}; }
   function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
   var last=null;                                   // 직전 빛의 시작점·끝점(다음 빛이 그 근처에서 나오지 않도록)
   function far(x,y,W,H){ if(!last)return true; var dg=Math.hypot(W,H);
@@ -36,7 +36,7 @@
     var px=-uy, py=ux;
     tx=ux>1e-3?(W+big-sx)/ux:ux<-1e-3?(-big-sx)/ux:1e9; ty=uy>1e-3?(H+big-sy)/uy:uy<-1e-3?(-big-sy)/uy:1e9;
     var dist=Math.min(tx,ty)+big*.15, bend=R(-.12,.12)*dist, wob=R(.02,.04)*L, ph=R(0,6.283);
-    var life=Math.max(dist/c.speed*1000/0.9,9000);                    // 처음 10% 는 제자리에서 생겨나며 커짐
+    var life=Math.max(dist/c.speed*1000/0.9,6400);                    // 처음 10% 는 제자리에서 생겨나며 커짐
     var ex=sx+ux*dist, ey=sy+uy*dist; last={sx:sx,sy:sy,ex:ex,ey:ey};
     var N=16, frames=[];
     for(var i=0;i<=N;i++){
@@ -49,7 +49,7 @@
       frames.push({offset:t,opacity:op,maskPosition:pos,webkitMaskPosition:pos,maskSize:sz,webkitMaskSize:sz});
     }
     b.animate(frames,{duration:life,easing:'linear'});
-    clearTimeout(timer); timer=setTimeout(spawn,life*R(c.next[0],c.next[1]));
+    clearTimeout(timer); timer=setTimeout(spawn,life+1000);            // 완전히 빠져나간 뒤 1초 쉬고 다음 빛
   }
   function boot(){
     var el=document.createElement('div');el.className='fx-sweep';el.setAttribute('aria-hidden','true');
