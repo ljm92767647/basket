@@ -11,7 +11,7 @@
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var MOBILE='(max-aspect-ratio:1/1),(max-width:860px)', PEAK=.3, pool=[], k=0, timer, lastAng=null;
   function R(a,b){return a+Math.random()*(b-a);}
-  function cfg(){ return matchMedia(MOBILE).matches ? {speed:98,d:[.75,1.0]} : {speed:147,d:[.6,.8]}; }
+  function cfg(){ return matchMedia(MOBILE).matches ? {speed:98,d:[.75,1.0],appear:650,acc:900,grow:2000,exit:2.2} : {speed:147,d:[.6,.8],appear:500,acc:750,grow:1600,exit:2.8}; }
   function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
   var last=null;                                   // 직전 빛의 시작점·끝점(다음 빛이 그 근처에서 나오지 않도록)
   function far(x,y,W,H){ if(!last)return true; var dg=Math.hypot(W,H);
@@ -36,18 +36,33 @@
     var px=-uy, py=ux;
     tx=ux>1e-3?(W+big-sx)/ux:ux<-1e-3?(-big-sx)/ux:1e9; ty=uy>1e-3?(H+big-sy)/uy:uy<-1e-3?(-big-sy)/uy:1e9;
     var dist=Math.min(tx,ty)+big*.15, bend=R(-.12,.12)*dist, wob=R(.02,.04)*L, ph=R(0,6.283);
-    var life=Math.max(dist/c.speed*1000/0.9,6400);                    // 처음 10% 는 제자리에서 생겨나며 커짐
-    var ex=sx+ux*dist, ey=sy+uy*dist; last={sx:sx,sy:sy,ex:ex,ey:ey};
-    var N=16, frames=[];
-    for(var i=0;i<=N;i++){
-      var t=i/N, q=Math.max(0,(t-.1)/.9), m=.25*ease(q)+.75*q;           // 생겨난 뒤 부드럽게 출발해 일정하게 흐름
-      var cx=sx+ux*dist*m+px*(bend*4*m*(1-m))+Math.sin(ph+t*5.2)*wob*(1-m), cy=sy+uy*dist*m+py*(bend*4*m*(1-m))+Math.cos(ph+t*4.3)*wob*(1-m);
-      var grow=.3+.7*Math.sin(Math.min(t/.45,1)*Math.PI/2), ar=t<.5?a0+(a1-a0)*t*2:a1+(a2-a1)*(t-.5)*2;
-      var w=D*grow*Math.sqrt(ar), h=D*grow/Math.sqrt(ar);
-      var e=Math.min(t/.22,1), op=PEAK*e*e*(3-2*e);                     // 서서히 생겨난 뒤 밝기 유지, 화면 밖으로 나가며 사라짐
-      var pos=(cx-w/2).toFixed(1)+'px '+(cy-h/2).toFixed(1)+'px', sz=w.toFixed(1)+'px '+h.toFixed(1)+'px';
-      frames.push({offset:t,opacity:op,maskPosition:pos,webkitMaskPosition:pos,maskSize:sz,webkitMaskSize:sz});
+    // 시간표(ms): 빠르게 생겨남 → 부드럽게 출발해 정해진 속도로 흐름 → 가장자리에 닿으면 속도를 올리며 빠르게 빠져나가 사라짐
+    var v=c.speed/1000, Ta=c.appear, Tacc=c.acc, Tg=c.grow, Lf=Math.min(big*1.15,dist*.45), kx=c.exit;
+    var dAcc=Math.min(v*Tacc/2,(dist-Lf)*.6), TaccR=2*dAcc/v, Tcr=(dist-Lf-dAcc)/v, Tf=2*Lf/(v+kx*v);
+    var T1=TaccR, T2=T1+Tcr, life=T2+Tf;
+    function S(ms){                                                     // 시작점에서부터 이동한 거리
+      if(ms<=T1){var a=v/TaccR;return .5*a*ms*ms;}
+      if(ms<=T2)return dAcc+v*(ms-T1);
+      var u=ms-T2, acc=(kx*v-v)/Tf; return dAcc+v*Tcr+v*u+.5*acc*u*u;
     }
+    var ex=sx+ux*dist, ey=sy+uy*dist; last={sx:sx,sy:sy,ex:ex,ey:ey};
+    var times=[], q;
+    for(q=0;q<=6;q++)times.push(Ta*q/6);
+    for(q=1;q<=6;q++)times.push(Ta+(Tg-Ta)*q/6);
+    for(q=Tg+500;q<T2;q+=500)times.push(q);
+    for(q=0;q<=8;q++)times.push(T2+Tf*q/8);
+    times=times.filter(function(x,i,a){return x>=0&&x<=life&&(i===0||x>a[i-1]+1);}).sort(function(a,b){return a-b;});
+    if(times[times.length-1]<life)times.push(life);
+    var frames=times.map(function(ms){
+      var t=ms/life, m=Math.min(S(ms)/dist,1);
+      var cx=sx+ux*dist*m+px*(bend*4*m*(1-m))+Math.sin(ph+t*5.2)*wob*(1-m), cy=sy+uy*dist*m+py*(bend*4*m*(1-m))+Math.cos(ph+t*4.3)*wob*(1-m);
+      var grow=.35+.65*Math.sin(Math.min(ms/Tg,1)*Math.PI/2), ar=t<.5?a0+(a1-a0)*t*2:a1+(a2-a1)*(t-.5)*2;
+      var w=D*grow*Math.sqrt(ar), h=D*grow/Math.sqrt(ar);
+      var ei=Math.min(ms/Ta,1), eo=ms<=T2?1:1-(ms-T2)/Tf, e=Math.min(ei*ei*(3-2*ei), eo*eo*(3-2*eo)*.6+eo*.4);
+      var pos=(cx-w/2).toFixed(1)+'px '+(cy-h/2).toFixed(1)+'px', sz=w.toFixed(1)+'px '+h.toFixed(1)+'px';
+      return {offset:t,opacity:PEAK*e,maskPosition:pos,webkitMaskPosition:pos,maskSize:sz,webkitMaskSize:sz};
+    });
+    frames[0].offset=0; frames[frames.length-1].offset=1; frames[frames.length-1].opacity=0;
     b.animate(frames,{duration:life,easing:'linear'});
     clearTimeout(timer); timer=setTimeout(spawn,life+150);             // 완전히 빠져나간 뒤 0.15초 쉬고 다음 빛
   }
