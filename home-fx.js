@@ -3,21 +3,22 @@
    - 빛 모양은 원 하나가 아니라 크고 작은 원 수십 개를 무작위로 겹쳐 찍은 불규칙한 덩어리(매번 새로 만듦)
    - 덩어리가 작게 서서히 생겨나 → 점점 커지며 배경의 40~65% 정도를 덮고 → 무작위 방향으로 화면을 지나 → 밖으로 빠지며 사라진다
    - 앞의 빛이 거의 빠질 때쯤 다른 곳·다른 방향에서 다음 빛이 시작해 빈 시간이 아주 짧다
-     · 웹(PC): 한 번 지나가는 데 8~10s
-     · 모바일: 7~8.5s */
+     · 웹(PC): 한 번 지나가는 데 11~13s, 모바일: 9~10.5s — 천천히 흘러 과하지 않게
+   - 밝기는 예전 대각선 스윕과 같게(무늬 30%, 금빛 9%), 덩어리 가장자리는 부드럽게 번진다 */
 (function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var MOBILE='(max-aspect-ratio:1/1),(max-width:860px)', pool=[], k=0, timer, lastAng=null;
+  var PEAK=.3;   // 예전 스윕과 같은 밝기: 무늬 30%, 은은한 금빛 9%
   function R(a,b){return a+Math.random()*(b-a);}
-  function cfg(){ return matchMedia(MOBILE).matches ? {life:[7000,8500],next:[.42,.5]} : {life:[8000,10000],next:[.55,.65]}; }
+  function cfg(){ return matchMedia(MOBILE).matches ? {life:[9000,10500],next:[.5,.58]} : {life:[11000,13000],next:[.55,.62]}; }
 
   // 불규칙한 스탬프 덩어리 마스크(흰색=빛). 채움 비율(fill)을 함께 돌려준다
   function stamp(){
     var S=256, c=document.createElement('canvas'); c.width=c.height=S; var g=c.getContext('2d');
-    var x=S/2, y=S/2, n=Math.round(R(26,40)), heading=R(0,6.283);
+    var x=S/2, y=S/2, n=Math.round(R(30,44)), heading=R(0,6.283);
     for(var i=0;i<n;i++){
-      var r=S*R(.07,.19);
-      var gr=g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,'rgba(255,255,255,.95)'); gr.addColorStop(.55,'rgba(255,255,255,.7)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+      var r=S*R(.07,.17), a=R(.55,.9);                       // 도장마다 진하기를 조금씩 다르게
+      var gr=g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,'rgba(255,255,255,'+a+')'); gr.addColorStop(.5,'rgba(255,255,255,'+(a*.6)+')'); gr.addColorStop(1,'rgba(255,255,255,0)');
       g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,6.283); g.fill();
       heading+=R(-1.6,1.6); var step=S*R(.05,.14);           // 무작위로 굽이치며 찍기
       x+=Math.cos(heading)*step; y+=Math.sin(heading)*step;
@@ -43,7 +44,7 @@
     var reach=(Math.abs(ux)*(W+BW)+Math.abs(uy)*(H+BH))/2;     // 화면 밖으로 완전히 빠지는 거리
     var dist=reach+Math.hypot(sx-W/2,sy-H/2)+20, ex=sx+ux*dist, ey=sy+uy*dist, bend=R(-.2,.2)*dist;
     var life=R(c.life[0],c.life[1]), s0=R(.12,.2);
-    var T=[0,.1,.22,.36,.5,.64,.78,.9,1], OP=[0,.6,.9,1,1,1,.95,.75,.4];
+    var T=[0,.1,.22,.36,.5,.64,.78,.9,1], OP=[0,.45,.85,1,1,1,.95,.7,.35].map(function(v){return v*PEAK;});
     var frames=T.map(function(t,i){
       var m=t<.08?0:Math.pow((t-.08)/.92,1.15);                 // 처음엔 제자리에서 커지다 점점 이동
       var cx=sx+(ex-sx)*m+px*bend*4*m*(1-m), cy=sy+(ey-sy)*m+py*bend*4*m*(1-m);
