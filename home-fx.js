@@ -2,7 +2,7 @@
    - body 에 고정 레이어로 한 번만 붙여 모든 화면에서 내용 뒤에 계속 보이고, 화면 이동 때 다시 시작하지 않는다
    - 빛 하나의 일생: 화면 안 무작위 자리에서 서서히 생겨나 커지며 → 한 방향으로 천천히 흘러가 → 그 방향 화면 밖으로 완전히 빠져나가며 사라진다
      (화면 한가운데서 꺼지거나 방향을 바꾸지 않는다)
-   - 앞의 빛이 화면 밖으로 완전히 빠져나간 뒤 0.15초 동안 빛이 없다가, 떨어진 다른 무작위 자리에서 다른 방향으로 다음 빛이 생겨난다
+   - 앞의 빛이 화면 밖으로 완전히 빠져나간 뒤 0.1초 동안 빛이 없다가, 떨어진 다른 무작위 자리에서 다른 방향으로 다음 빛이 생겨난다
    - 가장자리가 완전히 번지는 빛이 흐르며 가로세로 비율이 계속 변해 모양이 고정되지 않는다
    - 밝기는 처음 대각선 스윕과 같은 수준(무늬 30%, 금빛 9%)
    - 웹(가로 화면)은 비어 있는 오른쪽에서 생겨나는 빛이 더 많다
@@ -11,7 +11,7 @@
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var MOBILE='(max-aspect-ratio:1/1),(max-width:860px)', PEAK=.3, pool=[], k=0, timer, lastAng=null;
   function R(a,b){return a+Math.random()*(b-a);}
-  function cfg(){ return matchMedia(MOBILE).matches ? {speed:98,d:[.75,1.0],acc:900,exit:3.2} : {speed:147,d:[.6,.8],acc:750,exit:4.0}; }
+  function cfg(){ return matchMedia(MOBILE).matches ? {speed:98,d:[.75,1.0],acc:900,exit:5.6} : {speed:147,d:[.6,.8],acc:750,exit:7.0}; }
   function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
   var last=null;                                   // 직전 빛의 시작점·끝점(다음 빛이 그 근처에서 나오지 않도록)
   function far(x,y,W,H){ if(!last)return true; var dg=Math.hypot(W,H);
@@ -49,9 +49,9 @@
       if(ms<=T2)return dAcc+v*(ms-T1);
       var u=ms-T2, acc=(kx*v-v)/Tf; return dAcc+v*Tcr+v*u+.5*acc*u*u;
     }
-    // 빠져나가는 구간에서 진행도 p(0→1)에 도달하는 시각. p=2/3 이후 매우 빠르게 흐려져 p=.8 에서 완전히 사라짐
+    // 빠져나가는 구간에서 진행도 p(0→1)에 도달하는 시각. p=.4 이후 빠르게 흐려져 p=.7 에서 완전히 사라짐
     function TP(p){ var d=p*Lf, acc=(kx*v-v)/Tf; return T2+(-v+Math.sqrt(v*v+2*acc*d))/acc; }
-    var T3=TP(2/3), life=TP(.8);
+    var T3=TP(.4), life=TP(.7);
     var ex=sx+ux*dist, ey=sy+uy*dist; last={sx:sx,sy:sy,ex:ex,ey:ey};
     var times=[], q;
     for(q=0;q<=6;q++)times.push(Ta*q/6);
@@ -67,13 +67,13 @@
       var cx=sx+ux*dist*m+px*(bend*4*m*(1-m))+Math.sin(ph+t*5.2)*wob*(1-m), cy=sy+uy*dist*m+py*(bend*4*m*(1-m))+Math.cos(ph+t*4.3)*wob*(1-m);
       var grow=.3+.7*Math.sin(Math.min(ms/Tg,1)*Math.PI/2), ar=t<.5?a0+(a1-a0)*t*2:a1+(a2-a1)*(t-.5)*2;
       var w=D*grow*Math.sqrt(ar), h=D*grow/Math.sqrt(ar);
-      var ei=Math.min(ms/Ta,1), eo=ms<=T2?1:ms<=T3?1-.3*(ms-T2)/(T3-T2):.7*Math.pow(1-(ms-T3)/(life-T3),1.6), e=Math.min(ei*ei*(3-2*ei),eo);
+      var ei=Math.min(ms/Ta,1), eo=ms<=T2?1:ms<=T3?1-.2*(ms-T2)/(T3-T2):.8*Math.pow(1-(ms-T3)/(life-T3),1.4), e=Math.min(ei*ei*(3-2*ei),eo);
       var pos=(cx-w/2).toFixed(1)+'px '+(cy-h/2).toFixed(1)+'px', sz=w.toFixed(1)+'px '+h.toFixed(1)+'px';
       return {offset:t,opacity:PEAK*e,maskPosition:pos,webkitMaskPosition:pos,maskSize:sz,webkitMaskSize:sz};
     });
     frames[0].offset=0; frames[frames.length-1].offset=1; frames[frames.length-1].opacity=0;
     b.animate(frames,{duration:life,easing:'linear'});
-    clearTimeout(timer); timer=setTimeout(spawn,life+150);             // 완전히 빠져나간 뒤 0.15초 쉬고 다음 빛
+    clearTimeout(timer); timer=setTimeout(spawn,life+100);             // 완전히 빠져나간 뒤 0.1초 쉬고 다음 빛
   }
   function boot(){
     var el=document.createElement('div');el.className='fx-sweep';el.setAttribute('aria-hidden','true');
