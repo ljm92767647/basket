@@ -15,6 +15,31 @@
     </defs>
     <circle cx="958" cy="544" r="428" fill="#06070bcc"/>
     <image href="assets/webber-frame.avif" width="1920" height="1080" mask="url(#rim)"/>
+    <defs>
+      <radialGradient id="rim-falloff">
+        <stop stop-color="white"/><stop offset=".32" stop-color="#999"/><stop offset="1" stop-color="black"/>
+      </radialGradient>
+      <mask id="rim-reflection" maskUnits="userSpaceOnUse" x="365" y="0" width="1200" height="1080">
+        <g class="rim-turn">
+          <ellipse cx="503" cy="544" rx="102" ry="158" fill="url(#rim-falloff)"/>
+          <ellipse cx="1413" cy="544" rx="88" ry="95" fill="url(#rim-falloff)" opacity=".68"/>
+        </g>
+      </mask>
+    </defs>
+    <style>
+      .rim-turn { transform-origin:958px 544px; animation:rim-drift 13s linear infinite }
+      .rim-sheen { pointer-events:none;mix-blend-mode:screen }
+      @keyframes rim-drift { from {transform:rotate(-28deg)} to {transform:rotate(332deg)} }
+      @media(prefers-reduced-motion:reduce){.rim-sheen{display:none}.rim-turn{animation:none}}
+    </style>
+    <g class="rim-sheen" mask="url(#rim-reflection)">
+      <g style="filter:contrast(1.18) brightness(2.4)">
+        <image href="assets/webber-frame.avif" width="1920" height="1080" mask="url(#rim)"/>
+      </g>
+      <g class="rim-turn">
+        <ellipse cx="505" cy="544" rx="2.4" ry="88" fill="url(#rim-falloff)" style="mix-blend-mode:screen"/>
+      </g>
+    </g>
     <g clip-path="url(#bowl)"><image href="assets/basket-trophy-cutout.png" x="550" y="-140" width="808" height="1212"/></g>
     </svg>`;
     home.insertBefore(hero,t);
