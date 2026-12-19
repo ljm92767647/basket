@@ -11,7 +11,7 @@
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var MOBILE='(max-aspect-ratio:1/1),(max-width:860px)', PEAK=.3, pool=[], k=0, timer, lastAng=null;
   function R(a,b){return a+Math.random()*(b-a);}
-  function cfg(){ return matchMedia(MOBILE).matches ? {speed:98,d:[.75,1.0],appear:1650,acc:900,grow:3000,exit:3.2} : {speed:147,d:[.6,.8],appear:1300,acc:750,grow:2400,exit:4.0}; }
+  function cfg(){ return matchMedia(MOBILE).matches ? {speed:98,d:[.75,1.0],acc:900,exit:3.2} : {speed:147,d:[.6,.8],acc:750,exit:4.0}; }
   function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
   var last=null;                                   // 직전 빛의 시작점·끝점(다음 빛이 그 근처에서 나오지 않도록)
   function far(x,y,W,H){ if(!last)return true; var dg=Math.hypot(W,H);
@@ -36,13 +36,16 @@
     var px=-uy, py=ux;
     tx=ux>1e-3?(W+big-sx)/ux:ux<-1e-3?(-big-sx)/ux:1e9; ty=uy>1e-3?(H+big-sy)/uy:uy<-1e-3?(-big-sy)/uy:1e9;
     var dist=Math.min(tx,ty)+big*.15, bend=R(-.12,.12)*dist, wob=R(.02,.04)*L, ph=R(0,6.283);
-    // 시간표(ms): 서서히 생겨남(웹 1.3s, 모바일 1.65s) → 정해진 속도로 흐름 → 중심이 가장자리에 닿으면 크게 가속하며 빠져나가고,
+    // 시간표(ms): 제자리에서 서서히 생겨남 → 부드럽게 출발해 정해진 속도로 흐름 → 중심이 가장자리에 닿으면 크게 가속하며 빠져나가고,
     //              2/3 가 빠져나간 뒤에는 매우 빠르게 흐려져 사라짐
-    var v=c.speed/1000, Ta=c.appear, Tacc=c.acc, Tg=c.grow, Lf=Math.min(big*1.15,dist*.45), kx=c.exit;
+    // 생겨나는 구간: 흐르는 시간에 비례. 처음 10% 는 제자리에 머물며 생겨나고, 밝아지는 시간은 전체의 약 15%(예전 22% 의 2/3), 커지는 시간은 45%
+    var base=Math.max(dist/c.speed*1000/0.9,6400), Th=.1*base, Ta=.22*base*2/3, Tg=.45*base;
+    var v=c.speed/1000, Tacc=c.acc, Lf=Math.min(big*1.15,dist*.45), kx=c.exit;
     var dAcc=Math.min(v*Tacc/2,(dist-Lf)*.6), TaccR=2*dAcc/v, Tcr=(dist-Lf-dAcc)/v, Tf=2*Lf/(v+kx*v);
-    var T1=TaccR, T2=T1+Tcr;
+    var T1=Th+TaccR, T2=T1+Tcr;
     function S(ms){                                                     // 시작점에서부터 이동한 거리
-      if(ms<=T1){var a=v/TaccR;return .5*a*ms*ms;}
+      if(ms<=Th)return 0;                                              // 제자리에서 생겨남
+      if(ms<=T1){var a=v/TaccR, w0=ms-Th;return .5*a*w0*w0;}
       if(ms<=T2)return dAcc+v*(ms-T1);
       var u=ms-T2, acc=(kx*v-v)/Tf; return dAcc+v*Tcr+v*u+.5*acc*u*u;
     }
@@ -52,16 +55,17 @@
     var ex=sx+ux*dist, ey=sy+uy*dist; last={sx:sx,sy:sy,ex:ex,ey:ey};
     var times=[], q;
     for(q=0;q<=6;q++)times.push(Ta*q/6);
+    times.push(Th);
     for(q=1;q<=6;q++)times.push(Ta+(Tg-Ta)*q/6);
     for(q=Tg+500;q<T2;q+=500)times.push(q);
     for(q=0;q<=6;q++)times.push(T2+(T3-T2)*q/6);
     for(q=1;q<=4;q++)times.push(T3+(life-T3)*q/4);
-    times=times.filter(function(x,i,a){return x>=0&&x<=life&&(i===0||x>a[i-1]+1);}).sort(function(a,b){return a-b;});
+    times=times.sort(function(a,b){return a-b;}).filter(function(x,i,a){return x>=0&&x<=life&&(i===0||x>a[i-1]+1);});
     if(times[times.length-1]<life)times.push(life);
     var frames=times.map(function(ms){
       var t=ms/life, m=Math.min(S(ms)/dist,1);
       var cx=sx+ux*dist*m+px*(bend*4*m*(1-m))+Math.sin(ph+t*5.2)*wob*(1-m), cy=sy+uy*dist*m+py*(bend*4*m*(1-m))+Math.cos(ph+t*4.3)*wob*(1-m);
-      var grow=.35+.65*Math.sin(Math.min(ms/Tg,1)*Math.PI/2), ar=t<.5?a0+(a1-a0)*t*2:a1+(a2-a1)*(t-.5)*2;
+      var grow=.3+.7*Math.sin(Math.min(ms/Tg,1)*Math.PI/2), ar=t<.5?a0+(a1-a0)*t*2:a1+(a2-a1)*(t-.5)*2;
       var w=D*grow*Math.sqrt(ar), h=D*grow/Math.sqrt(ar);
       var ei=Math.min(ms/Ta,1), eo=ms<=T2?1:ms<=T3?1-.3*(ms-T2)/(T3-T2):.7*Math.pow(1-(ms-T3)/(life-T3),1.6), e=Math.min(ei*ei*(3-2*ei),eo);
       var pos=(cx-w/2).toFixed(1)+'px '+(cy-h/2).toFixed(1)+'px', sz=w.toFixed(1)+'px '+h.toFixed(1)+'px';
