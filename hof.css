@@ -569,3 +569,8 @@ html:has(body[data-view=clubs]),body[data-view=clubs]{overscroll-behavior-y:none
 #clubs :is(button,a),.team-toolbar .modes button{-webkit-tap-highlight-color:transparent}
 #clubs :is(button,a):focus:not(:focus-visible),.team-toolbar .modes button:focus:not(:focus-visible){outline:none;box-shadow:none}
 }
+
+/* 화면 전환 뒤 hof.js 가 접근성용으로 섹션 자체(tabindex=-1)에 포커스를 주는데,
+   휴대폰 브라우저가 그 섹션 둘레에 파란 포커스 테두리를 그려 화면 아래에 파란 줄로 보였다.
+   섹션 자체의 포커스 테두리만 끈다(버튼·링크의 키보드 포커스 표시는 그대로) */
+main>section[tabindex="-1"]:focus,main>section[tabindex="-1"]:focus-visible{outline:none!important;box-shadow:none!important}
