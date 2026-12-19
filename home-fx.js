@@ -1,39 +1,41 @@
-/* 배경 모션: 무질서한 패턴 빛
+/* 배경 모션: 떠도는 패턴 빛
    - body 에 고정 레이어로 한 번만 붙여 모든 화면에서 내용 뒤에 계속 보이고, 화면 이동 때 다시 시작하지 않는다
-   - 빛 덩어리 여러 개가 겹치며 무작위 위치에서 서서히 밝아졌다가 살짝 흘러가며 서서히 사라진다
-   - 빛이 하나도 없는 틈은 아주 짧고, 처음 열 때도 갑자기 나타나지 않고 0 에서부터 서서히 밝아진다
-     · 웹(PC): 덩어리 5개, 한 번 3.2~5s
-     · 모바일: 덩어리 4개, 한 번 4.5~7s */
+   - 빛 하나가 무작위 위치에서 작게 서서히 생겨나 → 점점 커지며 무작위 방향으로 화면 전체를 훑고 → 화면 밖으로 빠지며 사라진다
+     경로는 살짝 휘고 빛 모양(가로세로 비율)도 조금씩 바뀌어 매번 다르게 지나간다
+   - 앞의 빛이 거의 사라질 때쯤 다른 곳에서 다음 빛이 시작해 빈 시간이 아주 짧다
+     · 웹(PC): 한 번 지나가는 데 4.2~5.4s
+     · 모바일: 6~7.5s */
 (function(){
-  var MOBILE='(max-aspect-ratio:1/1),(max-width:860px)', el, blobs=[];
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var MOBILE='(max-aspect-ratio:1/1),(max-width:860px)', el, pool=[], k=0, timer, lastAng=null;
   function R(a,b){return a+Math.random()*(b-a);}
-  function cfg(){
-    var m=matchMedia(MOBILE).matches, W=innerWidth, H=innerHeight, L=Math.max(W,H);
-    return m?{n:4,life:[4500,7000],d:[.55*L,.95*L],drift:.12*L,peak:[.6,1],gap:[0,500]}
-            :{n:5,life:[3200,5000],d:[.32*L,.6*L],drift:.09*L,peak:[.6,1],gap:[0,300]};
+  function cfg(){ return matchMedia(MOBILE).matches
+    ? {life:[6000,7500], next:[.86,.94], d0:.22, d1:[1.0,1.25]}
+    : {life:[4200,5400], next:[.84,.92], d0:.14, d1:[.75,.95]}; }
+  function spawn(){
+    var c=cfg(), W=innerWidth, H=innerHeight, L=Math.max(W,H), b=pool[k++%pool.length];
+    b.getAnimations().forEach(function(a){a.cancel();});
+    // 시작점: 화면 안 무작위, 방향: 이전과 다른 무작위 방향(화면 중심 쪽을 지나도록 약간 끌어당김)
+    var sx=R(.1,.9)*W, sy=R(.1,.9)*H, ang;
+    do{ ang=Math.atan2(H/2-sy,W/2-sx)+R(-1.1,1.1); }while(lastAng!==null&&Math.abs(Math.atan2(Math.sin(ang-lastAng),Math.cos(ang-lastAng)))<.6);
+    lastAng=ang;
+    var dist=Math.hypot(W,H)*R(.95,1.2), ex=sx+Math.cos(ang)*dist, ey=sy+Math.sin(ang)*dist;
+    var bend=R(-.25,.25)*dist, nx=-Math.sin(ang), ny=Math.cos(ang);           // 경로 휘어짐
+    var D0=c.d0*L, D1=R(c.d1[0],c.d1[1])*L, ar0=R(.75,1.3), ar1=R(.7,1.4), life=R(c.life[0],c.life[1]);
+    var steps=[0,.12,.28,.45,.62,.8,1], op=[0,.55,.95,1,.9,.5,0], frames=steps.map(function(t,i){
+      var cx=sx+(ex-sx)*t+nx*bend*4*t*(1-t), cy=sy+(ey-sy)*t+ny*bend*4*t*(1-t);
+      var g=1-Math.pow(1-Math.min(t/.7,1),2), d=D0+(D1-D0)*g, ar=ar0+(ar1-ar0)*t, w=d*ar, h=d/ar;
+      var pos=(cx-w/2).toFixed(1)+'px '+(cy-h/2).toFixed(1)+'px', sz=w.toFixed(1)+'px '+h.toFixed(1)+'px';
+      return {offset:t,opacity:op[i],maskPosition:pos,webkitMaskPosition:pos,maskSize:sz,webkitMaskSize:sz};
+    });
+    b.animate(frames,{duration:life,easing:'linear'});
+    clearTimeout(timer); timer=setTimeout(spawn,life*R(c.next[0],c.next[1]));
   }
-  function run(i,b,delay){
-    var c=cfg(), W=innerWidth, H=innerHeight, d=R(c.d[0],c.d[1]);
-    var x=R(-.15,1.15)*W-d/2, y=R(-.15,1.15)*H-d/2, ang=R(0,6.283), dx=Math.cos(ang)*c.drift, dy=Math.sin(ang)*c.drift;
-    var life=R(c.life[0],c.life[1]), pk=R(c.peak[0],c.peak[1]), top=R(.38,.55);
-    b.style.setProperty('--d',d.toFixed(0)+'px');
-    var a=b.animate([
-      {offset:0,opacity:0,maskPosition:x+'px '+y+'px',webkitMaskPosition:x+'px '+y+'px',easing:'ease-in-out'},
-      {offset:top,opacity:pk,easing:'ease-in-out'},
-      {offset:1,opacity:0,maskPosition:(x+dx)+'px '+(y+dy)+'px',webkitMaskPosition:(x+dx)+'px '+(y+dy)+'px'}
-    ],{duration:life,delay:delay,fill:'backwards'});
-    a.onfinish=function(){ if(b.isConnected) run(i,b,R(c.gap[0],c.gap[1])); };
+  function boot(){
+    el=document.createElement('div');el.className='fx-sweep';el.setAttribute('aria-hidden','true');
+    for(var i=0;i<2;i++){var b=document.createElement('i');el.appendChild(b);pool.push(b);}
+    document.body.insertBefore(el,document.body.firstChild);
+    spawn();
   }
-  function build(){
-    var c=cfg();
-    if(!el){el=document.createElement('div');el.className='fx-sweep';el.setAttribute('aria-hidden','true');
-      document.body.insertBefore(el,document.body.firstChild);}
-    while(blobs.length<c.n){var b=document.createElement('i');el.appendChild(b);blobs.push(b);
-      run(blobs.length-1,b,(blobs.length-1)*R(500,900));}          // 순서대로 겹쳐 시작 → 첫 화면부터 서서히
-    while(blobs.length>c.n){var r=blobs.pop();r.getAnimations().forEach(function(a){a.onfinish=null;a.cancel();});r.remove();}
-  }
-  var tm; function relayout(){clearTimeout(tm);tm=setTimeout(build,200);}
-  function boot(){ build(); addEventListener('resize',relayout); addEventListener('orientationchange',relayout); }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
