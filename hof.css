@@ -517,3 +517,43 @@ h1,h2,h3,.brand,.archive-title{font-family:var(--pg-serif)}
 @media(max-width:860px){
  :is(#close-player,#close-club,#close-team){border-color:transparent!important;outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
 }
+
+/* Fixed diamond backdrop and trophy composition */
+html{background:#090a0e;overflow-x:clip;scrollbar-width:thin;scrollbar-color:#ac905b #0e0f14}
+html body[data-view]{background:none!important;overflow-x:clip;--pg-light:#ffedbd;--pg-gold:#e4bf74;--pg-hair2:#e6c48355;--pg-mid:#d5af69}
+html body[data-view]::before{content:"";display:block!important;position:fixed;inset:0 auto auto 0;width:100vw;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(#11131ac5,#07080df5),url(assets/weave.svg) center top/94px 94px,#0a0b10;opacity:.48}
+html body[data-view]>header{width:100vw;max-width:none;background:linear-gradient(#0e1017fa,#101219f2)!important;border-bottom:1px solid #e6c48333!important}
+body[data-view=home]>header{display:none!important}
+body.hof-arriving.keep-bar>header{opacity:1}
+html body main :is(#clubs,#notes,#uniforms,#home){background:transparent!important}
+body[data-view=home] #home.entry-screen{position:fixed!important;inset:0!important;display:block!important;min-height:0!important;height:100dvh!important;max-height:none!important;padding:0!important;overflow:hidden}
+#home .medallion{position:absolute;left:6%;top:44%;transform:translateY(-50%);width:min(79vw,128dvh);display:flex;align-items:center;gap:4%}
+#cup{width:49%;flex:none;overflow:visible}
+#home .medallion #home-title{position:static!important;transform:none!important;inset:auto!important;margin:6% 0 0!important;width:47%!important;flex:none!important;padding:0;line-height:0}
+#home-title .lettering{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 12px #0008)}
+#home .entry-grid{position:absolute;inset:auto 6vw 8vh auto;transform:none!important;width:clamp(270px,26vw,520px);max-width:unset}
+#home .entry-card{padding:clamp(12px,2.6vh,36px) 0}
+body :is(#player-dialog,#team-dialog){background:linear-gradient(140deg,#1c1f29,#0a0b10)!important;border-color:#e2bc7055!important}
+body a.back{background:#101219ed!important}
+@media(max-aspect-ratio: 6/5){
+ #home .medallion{left:0;width:100%;top:4dvh;transform:none;flex-direction:column;gap:2dvh}
+ #cup{width:min(68vw,41dvh)}
+ #home .medallion #home-title{width:min(76vw,48dvh)!important;margin:0!important}
+ #home .entry-grid{width:min(80vw,470px);right:50%;transform:translateX(50%)!important;bottom:6dvh}
+ #home .entry-card{padding:1.9dvh 0}
+}
+@media(aspect-ratio > 6/5) and (max-height:650px){
+ #home .entry-grid{bottom:4dvh;width:32vw}
+ #home .entry-card{padding:1.6dvh 0}
+ #home .entry-card-title{font-size:4dvh}
+ #home .medallion{width:72vw;top:39%}
+}
+
+html body[data-view]:not([data-view=home]){width:100vw;max-width:none}
+html body[data-view]>header{padding-right:max(5vw,26px)!important}
+@media(max-width:360px){header nav{gap:9px!important}header .brand-sport{letter-spacing:.18em!important}}
+@media(min-aspect-ratio:2/1){#home .medallion{left:12%;width:min(74vw,136dvh)}}
+@media(aspect-ratio > 6/5) and (max-height:650px){#home .medallion{width:min(72vw,130dvh)}}
+@media(max-height:510px) and (max-aspect-ratio:6/5){#cup{width:32dvh}#home .entry-card-title{font-size:4dvh}#home .entry-card{padding:1dvh 0}}
+@media(max-aspect-ratio: 3/5){#home .medallion{top:8dvh;gap:3dvh}#cup{width:min(80vw,42dvh)}#home .entry-grid{bottom:9dvh}}
+#player-dialog .player-information{background:#0d0e13!important}
