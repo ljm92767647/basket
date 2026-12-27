@@ -1,0 +1,30 @@
+#cosmos{position:fixed;top:0;left:0;width:100vw;height:100dvh;overflow:hidden;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 65%,#170c06,transparent 48%),#040304;--horizon:77%;--axis:11%;--radius:max(138vw,175vh);--depth:82vh;--flare:29%}
+#cosmos canvas{position:absolute;inset:0;width:100%;height:100%}
+#cosmos .mist{position:absolute;width:clamp(640px,74vw,1360px);aspect-ratio:1;background:url(assets/ember.webp) center/contain no-repeat;mix-blend-mode:screen;animation:galaxy-turn 175s linear infinite}
+#cosmos .west{left:3%;top:34%;--angle:68deg}
+#cosmos .east{left:95%;top:9%;opacity:.8;--angle:144deg;animation-direction:reverse;animation-duration:231s}
+@keyframes galaxy-turn{from{transform:translate(-50%,-50%) rotate(var(--angle))}to{transform:translate(-50%,-50%) rotate(calc(var(--angle) + 360deg))}}
+#cosmos .planet{position:absolute;left:var(--axis);top:var(--horizon);width:calc(2 * var(--radius));height:calc(2 * var(--depth));transform:translateX(-50%);border-radius:50%;background:#451e0a;overflow:hidden;box-shadow:0 -1px 2px #ffe497,0 -3px 10px #ff902197,0 -5px 42px #ff681452}
+#cosmos .leather{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;background:url(assets/orb.webp) center/100% 100%;transform-origin:50% 50%;animation:ball-spin 170s linear infinite}
+#cosmos .planet::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 2px 3px #ffdb8b,inset 0 7px 21px #ff7d164f;background:linear-gradient(to bottom,#ffa54235,transparent 3%,#0b030078 12%,#040101d6 24%),linear-gradient(90deg,transparent 52%,#020102ee 75%)}
+#cosmos .sun{position:absolute;top:calc(var(--horizon) + .7vh);left:var(--flare);width:56vw;height:39vh;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#fff9d8 0%,#ffd599 2%,#ff9d35a6 8%,#ff852337 25%,transparent 65%);mix-blend-mode:screen}
+@keyframes ball-spin{from{transform:rotate(-17deg)}to{transform:rotate(343deg)}}
+#cosmos::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 30% 27% at 83% 83%,#030202bf,transparent)}
+body:not([data-view=home]) #cosmos::after{background:#0806089c}
+@media(max-aspect-ratio:6/5){
+ #cosmos{--horizon:80%;--axis:28%;--radius:92vw;--depth:40vh;--flare:43%}
+ #cosmos .mist{width:119vw}
+ #cosmos .west{left:0;top:19%}
+ #cosmos .east{left:100%;top:9%}
+ #cosmos .sun{width:82vw;height:21vh}
+ #cosmos::after{background:radial-gradient(ellipse 64% 19% at 50% 83%,#040202bd,transparent)}
+}
+@media(prefers-reduced-motion:reduce){#cosmos .leather,#cosmos .mist{animation-play-state:paused}}
+#cosmos .projection{position:absolute;inset:0;transform-origin:top}
+@media(max-aspect-ratio:6/5){
+ #home .entry-grid{bottom:21dvh}
+ #home .entry-card{padding:.9dvh 0}
+ #cosmos::after{background:radial-gradient(ellipse 60% 12% at 50% 72%,#040202aa,transparent)}
+ #home .medallion{top:4dvh;gap:2dvh}
+ #cup{width:min(74vw,40dvh)}
+}

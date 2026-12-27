@@ -518,10 +518,10 @@ h1,h2,h3,.brand,.archive-title{font-family:var(--pg-serif)}
  :is(#close-player,#close-club,#close-team){border-color:transparent!important;outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
 }
 
-/* Fixed diamond backdrop and trophy composition */
+/* Fixed space backdrop and trophy composition */
 html{background:#090a0e;overflow-x:clip;scrollbar-width:thin;scrollbar-color:#ac905b #0e0f14}
 html body[data-view]{background:none!important;overflow-x:clip;--pg-light:#ffedbd;--pg-gold:#e4bf74;--pg-hair2:#e6c48355;--pg-mid:#d5af69}
-html body[data-view]::before{content:"";display:block!important;position:fixed;inset:0 auto auto 0;width:100vw;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(#11131ac5,#07080df5),url(assets/weave.svg) center top/94px 94px,#0a0b10;opacity:.48}
+
 html body[data-view]>header{width:100vw;max-width:none;background:linear-gradient(#0e1017fa,#101219f2)!important;border-bottom:1px solid #e6c48333!important}
 body[data-view=home]>header{display:none!important}
 body.hof-arriving.keep-bar>header{opacity:1}
