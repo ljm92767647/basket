@@ -2,13 +2,11 @@
   const sky=document.createElement('div');
   sky.id='cosmos';
   sky.setAttribute('aria-hidden','true');
-  sky.innerHTML='<div class="mist west"></div><div class="mist east"></div><canvas></canvas><div class="planet"><div class="projection"><div class="leather"></div></div></div><div class="sun"></div>';
+  sky.innerHTML='<div class="mist west"></div><div class="mist east"></div><canvas></canvas><div class="planet"></div>';
   document.body.prepend(sky);
   const stars=sky.querySelector('canvas'),ctx=stars.getContext('2d');
   function paint(){
     const w=sky.clientWidth,h=sky.clientHeight,d=Math.min(devicePixelRatio,2);
-    const planet=sky.querySelector('.planet');
-    sky.querySelector('.projection').style.transform='scaleY('+planet.clientHeight/planet.clientWidth+')';
     stars.width=w*d;stars.height=h*d;
     ctx.scale(d,d);
     let seed=27;
