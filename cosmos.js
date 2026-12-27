@@ -4,17 +4,15 @@
   sky.setAttribute('aria-hidden','true');
   sky.innerHTML='<div class="mist west"></div><div class="mist east"></div><canvas></canvas><div class="planet"></div>';
   const ball=sky.querySelector('.planet');
-  // Surface and rim share one sphere. Only the leather rotates.
-  const arc='M-200 425.2 A1700 1700 0 0 1 1890 1112.6';
+  // The PNG and light use the same 1700-unit radius.
   const rays=Array.from({length:45},(_,i)=>{
-    const len=48+Math.sin(i*117)**4*107;
-    return '<path d="M-4 0L0 -'+len+'L4 0Z" transform="rotate('+(i*4-88)+')" opacity="'+(.03+.13*Math.sin(i*79)**4)+'" fill="url(#sun-beam)"/>';
+    const len=88+Math.sin(i*117)**4*135;
+    return '<path d="M-4 0L0 -'+len+'L4 0Z" transform="rotate('+(i*4-88)+')" opacity="'+(.09+.26*Math.sin(i*79)**4)+'" fill="url(#sun-beam)"/>';
   }).join('');
   ball.innerHTML=`<svg viewBox="0 300 1672 460" preserveAspectRatio="none" width="100%" height="100%" style="overflow:visible">
     <defs>
-      <path id="horizon-line" d="${arc}"/>
       <clipPath id="horizon-cut"><circle cx="440" cy="2000" r="1700"/></clipPath>
-      <radialGradient id="falloff" gradientUnits="userSpaceOnUse" cx="550" cy="310" r="870" gradientTransform="translate(0 133) scale(1 .57)">
+      <radialGradient id="falloff" gradientUnits="userSpaceOnUse" cx="440" cy="300" r="1600" gradientTransform="translate(0 111) scale(1 .63)">
         <stop stop-color="#ffbb50" stop-opacity=".28"/><stop offset=".20" stop-color="#3a1102" stop-opacity=".09"/>
         <stop offset=".54" stop-color="#170400" stop-opacity=".53"/><stop offset="1" stop-color="#040101" stop-opacity=".94"/>
       </radialGradient>
@@ -31,16 +29,18 @@
       </radialGradient>
     </defs>
     <g clip-path="url(#horizon-cut)">
-      <image class="spin" href="assets/rotation.webp" x="-1260" y="300" width="3400" height="3400"/>
-      <rect x="-100" y="180" width="2000" height="1100" fill="url(#falloff)"/>
+      <image href="assets/court-ball.png" x="-1460" y="110" width="3800" height="3800"/>
+      <circle cx="440" cy="2000" r="1700" fill="url(#falloff)"/>
     </g>
-    <rect x="-100" y="100" width="2000" height="1100" fill="url(#rim-haze)"/>
-    <use href="#horizon-line" fill="none" stroke="#fffac3" stroke-width="4.4"/>
-    <g transform="translate(550 303.56)" style="mix-blend-mode:screen">
+    <circle cx="440" cy="2000" r="1890" fill="url(#rim-haze)"/>
+    <circle cx="440" cy="2000" r="1700" fill="none" stroke="#fffac3" stroke-width="4.4"/>
+    <g class="solar-arc" style="mix-blend-mode:screen">
+     <g transform="translate(440 300) scale(1.2)">
       ${rays}
       <ellipse rx="257" ry="210" fill="url(#sunrise)" opacity=".94"/>
       <ellipse rx="124" ry="112" fill="url(#sunrise)"/>
       <ellipse rx="184" ry="34" fill="url(#sunrise)"/>
+     </g>
     </g>
   </svg>`;
   const surface=ball.firstElementChild;
@@ -49,7 +49,16 @@
   const stars=sky.querySelector('canvas'),ctx=stars.getContext('2d');
   function paint(){
     const w=sky.clientWidth,h=sky.clientHeight,d=Math.min(devicePixelRatio,2);
-    surface.setAttribute('viewBox',w/h<=1.2?'40 300 1050 615':'0 300 1672 460');
+    const portrait=w/h<=1.2;
+    const width=portrait?2230:2570;
+    const height=width*ball.clientHeight/w;
+    const left=portrait?1060:760;
+    surface.setAttribute('viewBox',[440-left,300,width,height].join(' '));
+    // Fade at the side or bottom edge, whichever the rim reaches first.
+    const limit=Math.acos(Math.max(0,1-height/1700));
+    const angle=span=>Math.min(limit,Math.asin(Math.min(1,span/1700)))+'rad';
+    ball.style.setProperty('--rise','-'+angle(left));
+    ball.style.setProperty('--set',angle(width-left));
     stars.width=w*d;stars.height=h*d;
     ctx.scale(d,d);
     let seed=27;
