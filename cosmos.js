@@ -3,42 +3,45 @@
   sky.id='cosmos';
   sky.setAttribute('aria-hidden','true');
   sky.innerHTML='<div class="mist west"></div><div class="mist east"></div><canvas></canvas><div class="planet"></div>';
-  // Each seam follows one continuous stroke of the marked-up ball.
-  const grooves='M-190 302 C40 375 170 412 335 468 S620 632 808 751 Q1010 883 1140 1110 '+
-    'M-210 604 C214 549 307 505 357 443 Q407 372 430 230 '+
-    'M-75 1030 C107 808 305 560 522 480 S794 417 1068 414 Q1460 400 1845 500 '+
-    'M376 1120 Q382 820 536 668 C650 560 1080 629 1360 701 Q1600 763 1900 1060';
-  const strokes=[[46,'#ffc364',.5,3],[42,'#4b1b08',1,0],[37,'#100805',1,0],[30,'#090605',1,1],[22,'#211411',.77,2],[11,'#34251f',.47,4]]
-    .map(([width,color,opacity,y])=>'<path d="'+grooves+'" transform="translate(0 '+y+')" stroke="'+color+'" stroke-width="'+width+'" opacity="'+opacity+'"/>').join('');
   const ball=sky.querySelector('.planet');
+  // Surface and rim share one sphere. Only the leather rotates.
+  const arc='M-200 425.2 A1700 1700 0 0 1 1890 1112.6';
+  const rays=Array.from({length:45},(_,i)=>{
+    const len=48+Math.sin(i*117)**4*107;
+    return '<path d="M-4 0L0 -'+len+'L4 0Z" transform="rotate('+(i*4-88)+')" opacity="'+(.03+.13*Math.sin(i*79)**4)+'" fill="url(#sun-beam)"/>';
+  }).join('');
   ball.innerHTML=`<svg viewBox="0 300 1672 460" preserveAspectRatio="none" width="100%" height="100%" style="overflow:visible">
     <defs>
-      <path id="horizon-line" d="M-100 356 Q880 137 1860 862"/>
-      <clipPath id="horizon-cut"><path d="M-100 356 Q880 137 1860 862 V1300 H-100Z"/></clipPath>
-      <radialGradient id="falloff" gradientUnits="userSpaceOnUse" cx="550" cy="310" r="780" gradientTransform="translate(0 112) scale(1 .64)">
-       <stop stop-color="#210805" stop-opacity=".02"/><stop offset=".42" stop-color="#220904" stop-opacity=".39"/><stop offset="1" stop-color="#060302" stop-opacity=".93"/>
+      <path id="horizon-line" d="${arc}"/>
+      <clipPath id="horizon-cut"><circle cx="440" cy="2000" r="1700"/></clipPath>
+      <radialGradient id="falloff" gradientUnits="userSpaceOnUse" cx="550" cy="310" r="870" gradientTransform="translate(0 133) scale(1 .57)">
+        <stop stop-color="#ffbb50" stop-opacity=".28"/><stop offset=".20" stop-color="#3a1102" stop-opacity=".09"/>
+        <stop offset=".54" stop-color="#170400" stop-opacity=".53"/><stop offset="1" stop-color="#040101" stop-opacity=".94"/>
       </radialGradient>
-      <radialGradient id="sunrise"><stop stop-color="#fff"/><stop offset=".06" stop-color="#fffde0"/><stop offset=".17" stop-color="#ffcb5a" stop-opacity=".98"/><stop offset=".44" stop-color="#ff8115" stop-opacity=".44"/><stop offset="1" stop-color="#ff6500" stop-opacity="0"/></radialGradient>
-      <pattern id="grain" width="1680" height="1120" x="-90" y="274" patternUnits="userSpaceOnUse">
-        <image href="assets/pebble.webp" width="840" height="560" preserveAspectRatio="none"/>
-        <image href="assets/pebble.webp" width="840" height="560" preserveAspectRatio="none" transform="translate(1680 0) scale(-1 1)"/>
-        <image href="assets/pebble.webp" width="840" height="560" preserveAspectRatio="none" transform="translate(0 1120) scale(1 -1)"/>
-        <image href="assets/pebble.webp" width="840" height="560" preserveAspectRatio="none" transform="translate(1680 1120) scale(-1 -1)"/>
-      </pattern>
+      <linearGradient id="sun-beam" x2="0" y2="1"><stop stop-color="#ff9a28" stop-opacity="0"/><stop offset="1" stop-color="#ffdb79"/></linearGradient>
+      <radialGradient id="sunrise">
+        <stop stop-color="#fff"/><stop offset=".07" stop-color="#fffef3"/><stop offset=".16" stop-color="#ffe69a" stop-opacity=".96"/>
+        <stop offset=".32" stop-color="#ffae32" stop-opacity=".69"/><stop offset=".55" stop-color="#ff7912" stop-opacity=".23"/><stop offset="1" stop-color="#ff6600" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="rim-haze" gradientUnits="userSpaceOnUse" cx="440" cy="2000" r="1890">
+        <stop offset=".80" stop-color="#f60" stop-opacity="0"/><stop offset=".89" stop-color="#ff8708" stop-opacity=".12"/>
+        <stop offset=".896" stop-color="#ff9c13" stop-opacity=".42"/><stop offset=".89947" stop-color="#fff59c"/>
+        <stop offset=".903" stop-color="#ff9a0a" stop-opacity=".5"/><stop offset=".916" stop-color="#f60" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#f60" stop-opacity="0"/>
+      </radialGradient>
     </defs>
     <g clip-path="url(#horizon-cut)">
-      <g class="spin">
-       <rect x="-300" y="100" width="2400" height="1200" fill="url(#grain)"/>
-       <g fill="none">${strokes}</g>
-      </g>
+      <image class="spin" href="assets/rotation.webp" x="-1260" y="300" width="3400" height="3400"/>
       <rect x="-100" y="180" width="2000" height="1100" fill="url(#falloff)"/>
     </g>
-    <g fill="none" stroke="#ff921e">
-      ${[100,64,36,21,12,7].map((w,i)=>'<use href="#horizon-line" stroke-width="'+w+'" opacity="'+[.024,.045,.08,.14,.28,.47][i]+'"/>').join('')}
-      <use href="#horizon-line" stroke="#fff1a0" stroke-width="3"/>
+    <rect x="-100" y="100" width="2000" height="1100" fill="url(#rim-haze)"/>
+    <use href="#horizon-line" fill="none" stroke="#fffac3" stroke-width="3.6"/>
+    <g transform="translate(550 303.56)" style="mix-blend-mode:screen">
+      ${rays}
+      <ellipse rx="257" ry="210" fill="url(#sunrise)" opacity=".75"/>
+      <ellipse rx="124" ry="112" fill="url(#sunrise)"/>
+      <ellipse rx="160" ry="27" fill="url(#sunrise)"/>
     </g>
-    <ellipse cx="550" cy="317" rx="244" ry="188" fill="url(#sunrise)" style="mix-blend-mode:screen"/>
-    <ellipse cx="550" cy="317" rx="92" ry="24" fill="url(#sunrise)"/>
   </svg>`;
   const surface=ball.firstElementChild;
 

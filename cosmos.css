@@ -4,14 +4,15 @@
 #cosmos .mist{
  position:absolute;width:min(68vw,116vh);aspect-ratio:1;
  background:url(assets/stardust.webp) center/contain no-repeat;
- mix-blend-mode:screen;transform:translate(-50%,-50%);
+ mix-blend-mode:screen;animation:galaxy-turn 165s linear infinite;
  transform:translate(-50%,-50%) rotate(var(--angle));
 }
 #cosmos .west{left:10%;top:32%;--angle:5deg}
-#cosmos .east{left:93%;top:15%;--angle:119deg;opacity:.74}
+@keyframes galaxy-turn{to{transform:translate(-50%,-50%) rotate(calc(var(--angle) + 360deg))}}
+#cosmos .east{animation-duration:219s;animation-direction:reverse;left:93%;top:15%;--angle:119deg;opacity:.74}
 #cosmos .planet{position:absolute;left:0;bottom:0;width:100%;height:30%;pointer-events:none}
-#cosmos .spin{transform-origin:355px 2460px;animation:leather-turn 27s ease-in-out infinite alternate}
-@keyframes leather-turn{from{transform:rotate(-1.8deg)}to{transform:rotate(3deg)}}
+#cosmos .spin{transform-origin:440px 2000px;animation:leather-turn 215s linear infinite}
+@keyframes leather-turn{to{transform:rotate(360deg)}}
 @media(min-aspect-ratio:6/5){#home .medallion{top:39%;width:min(79vw,119dvh)}}
 #cosmos::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 31% 28% at 83% 85%,#030202e6,transparent)}
 body:not([data-view=home]) #cosmos::after{background:#0806089c}
@@ -28,4 +29,4 @@ body:not([data-view=home]) #cosmos::after{background:#0806089c}
  #cup{width:min(72vw,37dvh)}
 }
 
-@media(prefers-reduced-motion:reduce){#cosmos .spin{animation:none}}
+@media(prefers-reduced-motion:reduce){#cosmos .spin,#cosmos .mist{animation:none}}
