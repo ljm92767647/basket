@@ -8,7 +8,14 @@
     const hero=document.createElement('div');
     hero.className='medallion';
     hero.innerHTML=`<svg id="cup" aria-hidden="true" viewBox="405 -140 1106 1200">
-    <image href="assets/basket-trophy-cutout.png" x="550" y="-140" width="808" height="1212"/>
+    <defs>
+    <radialGradient id="fade"><stop offset=".83" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+    <mask id="rim"><ellipse cx="958" cy="548" rx="640" ry="590" fill="url(#fade)"/><circle cx="958" cy="544" r="425" fill="black"/></mask>
+    <clipPath id="bowl"><path d="M533 -150H1383V544A425 425 0 0 1 533 544Z"/></clipPath>
+    </defs>
+    <circle cx="958" cy="544" r="428" fill="#06070bcc"/>
+    <image href="assets/webber-frame.avif" width="1920" height="1080" mask="url(#rim)"/>
+    <g clip-path="url(#bowl)"><image href="assets/basket-trophy-cutout.png" x="550" y="-140" width="808" height="1212"/></g>
     </svg>`;
     home.insertBefore(hero,t);
     hero.append(t);
