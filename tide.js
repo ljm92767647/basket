@@ -17,6 +17,7 @@ let defs=lamp('lamp-top',.086,.235)+lamp('lamp-foot',.17,.36)+
 radial('shade',[[0,'090607',.95],[.46,'090607',.77],[1,'090607',0]])+
 
 '<linearGradient id="wire">'+stop([[0,'a36b4a'],[.14,'ffd3a1'],[.32,'ad7256'],[.55,'edb086'],[.74,'f4c197'],[1,'bd7752']])+'</linearGradient>';
+defs+='<linearGradient id="ridge">'+stop([[0,'cd9258'],[.17,'ffe3ae'],[.36,'bd8456'],[.62,'ffe9be'],[.84,'c58d5f'],[1,'ffdaa3']])+'</linearGradient>';
 let lines='';
 const {sin,cos,PI}=Math;
 function path(i,t,far=false){
@@ -32,14 +33,17 @@ function path(i,t,far=false){
 }
 for(let i=0;i<17;i++){
  const frames=Array.from({length:49},(_,j)=>path(i,2*PI*(j%48)/48));
- const id='strand'+i, period=10+i*.31+1.1*sin(i*1.8),width=2.15+i*.158;
+ const id='strand'+i, period=10+i*.31+1.1*sin(i*1.8),width=3.6+i*.23;
  defs+='<path id="'+id+'" d="'+frames[0]+'"><animate attributeName="d" dur="'+period+'s" values="'+frames.join(';')+'" repeatCount="indefinite"/></path>';
- const use=(c,w,a)=>'<use href="#'+id+'" stroke="url(#'+c+')" stroke-width="'+w+'" opacity="'+a+'"/>';
- lines+=use('wire',width*4,.025)+use('wire',width*1.6,.085)+use('wire',width,.35+.2*cos(i*2.5));
+ // A dark underside, a warm body and a narrow upper highlight share the same moving path.
+ const use=(c,w,a,dy=0)=>'<use href="#'+id+'" transform="translate(0 '+dy+')" stroke="'+(c.startsWith('#')?c:'url(#'+c+')')+'" stroke-width="'+w+'" opacity="'+a+'"/>';
+ lines+=use('wire',width*3,.024)+use('#080407',width*1.12,.66,width*.22)
+   +use('wire',width,.27+.09*cos(i*2.5))+use('wire',width*.59,.35,-width*.1)
+   +use('ridge',width*.21,.65,-width*.28);
  if(i%2===1 || i===0){
   const x=(i*397+90)%1640, l=170+40*sin(i), speed=6.8+i*.27;
   defs+='<linearGradient id="spark'+i+'" gradientUnits="userSpaceOnUse" x1="'+(x-l)+'" x2="'+(x+l)+'" y1="0" y2="0">'+stop([[0,'ff9447',0],[.2,'ffad67',.22],[.44,'ffcf89',.85],[.57,'fffbe0'],[.67,'ffcc8d',.88],[1,'ff9848',0]])+'<animateTransform attributeName="gradientTransform" type="translate" from="'+(-x-250)+' 0" to="'+(1922-x)+' 0" begin="-'+(speed*(x+250)/2172)+'s" dur="'+speed+'s" repeatCount="indefinite"/></linearGradient>';
-  for(const [w,a] of [[30,.033],[17,.067],[9,.13],[5,.26],[3.6,1]])lines+=use('spark'+i,w,a);
+  for(const [w,a] of [[30,.033],[17,.067],[9,.13],[5,.39],[2.6,1]])lines+=use('spark'+i,w,a);
  }
 }
 let back='',dust='';
@@ -54,7 +58,9 @@ let seed=1177;
 const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 function mote(x,y,size,lower=false){
  const a=.47+rand()*.5;
- dust+='<g class="'+(lower?'low':'high')+'" transform="translate('+x+' '+y+')"><g opacity="'+a+'"><animate attributeName="opacity" values="'+a+';.17;'+a+'" dur="'+(3+rand()*6)+'s" begin="-'+rand()*6+'s" repeatCount="indefinite"/><circle  r="'+size*6+'" fill="url(#dust)"/><circle  r="'+size*.67+'" fill="#fff4d1"/></g></g>';
+ const dx=(6+8*sin(x))*cos(y),dy=8+6*cos(x);
+ const drift='<animateTransform attributeName="transform" type="translate" values="0 0;'+dx+' '+(-dy)+';0 0;'+(-dx)+' '+dy+';0 0" dur="'+(23+7*sin(y))+'s" begin="-'+(x%17)+'s" repeatCount="indefinite" calcMode="spline" keySplines=".33 .52 .66 1;.33 0 .66 .48;.33 .52 .66 1;.33 0 .66 .48"/>';
+ dust+='<g class="'+(lower?'low':'high')+'" transform="translate('+x+' '+y+')"><g opacity="'+a+'"><animate attributeName="opacity" values="'+a+';.17;'+a+'" dur="'+(3+rand()*6)+'s" begin="-'+rand()*6+'s" repeatCount="indefinite"/><g>'+drift+'<circle  r="'+size*6+'" fill="url(#dust)"/><circle  r="'+size*.67+'" fill="#fff4d1"/></g></g></g>';
 }
 for(let j=0;j<34;j++)mote(839+(rand()+rand()-1)*490,18+rand()**1.6*298,.52+rand()**3*2.15);
 for(let j=0;j<135;j++){
@@ -84,14 +90,18 @@ function fit(){
  const portrait=Math.min(1,Math.max(0,(1.4-ratio)/.95));
  const scale=1-.39*portrait;
  const stretch=1672/(940*ratio);
- linesGroup.setAttribute('transform','translate(0 '+940*(1-scale)+') scale(1 '+scale+')');
+ // Crop a shoulder of the wave at its natural aspect ratio on narrow screens.
+ const sx=Math.max(1,scale*stretch);
+ const ox=-(sx-1)*460;
+ const oy=-105*portrait-160*Math.max(0,Math.min(1,(ratio-.5)/.5,(1.25-ratio)/.25));
+ linesGroup.setAttribute('transform','translate('+ox+' '+oy+') scale('+sx+' '+scale+')');
  light.setAttribute('ry',535-267*portrait);
  light.setAttribute('rx',647+384*portrait);
  base.setAttribute('ry',374-94*portrait);
  base.setAttribute('rx',652+195*portrait);
  points.forEach(p=>{
   const y=p.transform.baseVal.getItem(0).matrix.f;
-  const offset=p.classList.contains('low')?(940-y)*(1-scale):-y*.42*portrait;
+  const offset=p.classList.contains('low')?oy-y*(1-scale):-y*.42*portrait;
   const size=1-.36*portrait;
   p.firstElementChild.setAttribute('transform','translate(0 '+offset+') scale('+size*stretch+' '+size+')');
  });
