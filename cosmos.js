@@ -35,12 +35,12 @@
       <rect x="-100" y="180" width="2000" height="1100" fill="url(#falloff)"/>
     </g>
     <rect x="-100" y="100" width="2000" height="1100" fill="url(#rim-haze)"/>
-    <use href="#horizon-line" fill="none" stroke="#fffac3" stroke-width="3.6"/>
+    <use href="#horizon-line" fill="none" stroke="#fffac3" stroke-width="4.4"/>
     <g transform="translate(550 303.56)" style="mix-blend-mode:screen">
       ${rays}
-      <ellipse rx="257" ry="210" fill="url(#sunrise)" opacity=".75"/>
+      <ellipse rx="257" ry="210" fill="url(#sunrise)" opacity=".94"/>
       <ellipse rx="124" ry="112" fill="url(#sunrise)"/>
-      <ellipse rx="160" ry="27" fill="url(#sunrise)"/>
+      <ellipse rx="184" ry="34" fill="url(#sunrise)"/>
     </g>
   </svg>`;
   const surface=ball.firstElementChild;

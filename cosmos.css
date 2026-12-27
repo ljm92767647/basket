@@ -21,10 +21,11 @@ body:not([data-view=home]) #cosmos::after{background:#0806089c}
  #cosmos .west{left:3%;top:19%}
  #cosmos .east{left:91%;top:10%}
  #cosmos .planet{height:25%}
- #cosmos::after{background:radial-gradient(ellipse 64% 8% at 50% 72%,#04020296,transparent)}
+
+ #cosmos::after{background:linear-gradient(transparent 61%,#04020266 71%,transparent 74%)}
  #home .entry-grid{bottom:27dvh}
  #home .entry-card{padding:.9dvh 0}
- #cosmos::after{background:radial-gradient(ellipse 60% 12% at 50% 72%,#040202aa,transparent)}
+
  #home .medallion{top:4dvh;gap:2dvh}
  #cup{width:min(72vw,37dvh)}
 }
