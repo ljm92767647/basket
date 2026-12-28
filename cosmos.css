@@ -41,4 +41,8 @@ html[data-cosmos=d]{--tx:73%;--ty:.36;--tw:min(37vw,70dvh)}
  html[data-cosmos=c]{--ty:.195;--tw:min(56vw,var(--fh)*.42)}
  html[data-cosmos=d]{--ty:.725;--tw:min(56vw,var(--fh)*.42);--ny:calc(100dvh - 15dvh)}
 }
+@media(min-aspect-ratio:78/100) and (max-aspect-ratio:6/5){
+ html[data-cosmos=b]{--ny:calc(100dvh - 11.5dvh)}
+ html[data-cosmos=b] #home .entry-card,html[data-cosmos=b] #home .entry-card:first-of-type{padding-block:clamp(10px,1.9dvh,20px)}
+}
 @media(prefers-reduced-motion:reduce){#cosmos .fx{display:none}#cosmos img{transition:none}}

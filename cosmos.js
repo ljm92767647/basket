@@ -97,7 +97,7 @@
     for(let i=0;i<n;i++){const x=R(),y=R(); stars.push({x:x*W,y:y*H,r:(.7+R()**4*2.1)*(W>2000?1.15:1.5),p:R()*6.3,v:.5+R()*1.3,w:R()>.84});}
   }
   function layout(){
-    const w=sky.clientWidth,h=sky.clientHeight,ar=w/h,next=ar<.62?'m':ar<=1.2?'t':'d',[W,H]=SIZE[next];
+    const w=sky.clientWidth,h=sky.clientHeight,ar=w/h,next=ar<.62?'m':ar<=(theme==='b'?.92:1.2)?'t':'d',[W,H]=SIZE[next];
     const k=Math.max(w/W,h/H),fw=W*k,fh=H*k,fx=next==='d'?FOCUS[theme]:.5;
     const set=(n,v)=>root.style.setProperty(n,v+'px');
     set('--fw',fw);set('--fh',fh);set('--fl',(w-fw)*fx);set('--ft',(h-fh)/2);
