@@ -2,13 +2,13 @@
 (() => {
   const root=document.documentElement, theme=root.dataset.cosmos||(root.dataset.cosmos='a');
   const SIZE={d:[2560,1440],t:[1536,2048],m:[1170,2532]};
-  const FOCUS={a:.5,b:.5,c:.18,d:.12};              // 폭이 넘칠 때 남길 가로 위치(웹)
+  const FOCUS={a:.5,b:.5,c:.18,d:.12,e:.5};              // 폭이 넘칠 때 남길 가로 위치(웹)
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const sky=document.createElement('div'); sky.id='cosmos'; sky.setAttribute('aria-hidden','true');
   sky.innerHTML='<div class="frame"><img alt="" decoding="async"><svg class="fx" fill="none" stroke-linecap="round"></svg><canvas class="fx"></canvas></div>';
   document.body.prepend(sky);
   const img=sky.querySelector('img'), svg=sky.querySelector('svg'), cv=sky.querySelector('canvas'), ctx=cv.getContext('2d');
-  const SHOW=theme!=='b';
+  const SHOW=theme!=='b'&&theme!=='e';
   let shape='', view=null, stars=[], glow=[];
   img.addEventListener('load',()=>img.classList.add('on'));
 
@@ -48,7 +48,7 @@
       draw(t){ if(!on||document.body.dataset.view!=='home'&&start)return; start=start||t; const s=(t-start)/1000; gl.uniform1f(uT,s+3.); gl.uniform1f(uE,Math.min(1,s/1.6)); gl.drawArrays(gl.TRIANGLES,0,3); }
     };
   })():null;
-  const file=x=>`assets/cosmos/${theme}-${{d:'web',t:'tablet',m:'mobile'}[shape]}${x}.webp?v=13`;
+  const file=x=>`assets/cosmos/${theme}-${{d:'web',t:'tablet',m:'mobile'}[shape]}${x}.webp?v=14`;
 
   /* 길을 따라 흐르는 금빛: 머리로 갈수록 밝아지는 네 겹의 선 */
   function runner(d,sec,delay,base=.2,len=150,w=1.6){
@@ -92,7 +92,7 @@
     for(let i=0;i<n;i++){const x=R(),y=R(); stars.push({x:x*W,y:y*H,r:(.7+R()**4*2.1)*(W>2000?1.15:1.5),p:R()*6.3,v:.5+R()*1.3,w:R()>.84});}
   }
   function layout(){
-    const w=sky.clientWidth,h=sky.clientHeight,ar=w/h,next=ar<.62?'m':ar<=(theme==='b'?.92:1.2)?'t':'d',[W,H]=SIZE[next];
+    const w=sky.clientWidth,h=sky.clientHeight,ar=w/h,next=ar<.62?'m':ar<=(theme==='b'||theme==='e'?.92:1.2)?'t':'d',[W,H]=SIZE[next];
     const k=Math.max(w/W,h/H),fw=W*k,fh=H*k,fx=next==='d'?FOCUS[theme]:.5;
     const set=(n,v)=>root.style.setProperty(n,v+'px');
     set('--fw',fw);set('--fh',fh);set('--fl',(w-fw)*fx);set('--ft',(h-fh)/2);

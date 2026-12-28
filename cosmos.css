@@ -56,3 +56,20 @@ html[data-cosmos=d]{--tx:73%;--ty:.36;--tw:min(37vw,70dvh)}
  html[data-cosmos=b] #home .entry-card-title{flex:1;text-align:left;font-size:clamp(21px,min(6.2vw,3.5dvh),38px)}
 }
 @media(prefers-reduced-motion:reduce){#cosmos .fx{display:none}#cosmos img{transition:none}}
+
+/* ═══ e — 한 줄기 빛: 텅 빈 코트 위 황금 공 하나 ═══ */
+html[data-cosmos=e]{--tx:50%;--ty:.27;--tw:min(36vw,64dvh)}
+@media(min-aspect-ratio:92/100) and (max-aspect-ratio:6/5){
+ html[data-cosmos=e]{--tw:min(62vw,60dvh);--ny:88.5dvh}
+ html[data-cosmos=e] #home .entry-card,html[data-cosmos=e] #home .entry-card:first-of-type{height:7.6dvh;min-height:0;padding-block:0}
+}
+@media(max-aspect-ratio:92/100){
+ html[data-cosmos=e]{--ty:.205;--tw:min(62vw,var(--fh)*.36);--row:clamp(46px,7dvh,84px)}
+ html[data-cosmos=e] #home .entry-grid{grid-template-columns:1fr;inset:calc(var(--ft) + var(--fh)*.745) auto auto 50%;width:min(72vw,470px);border:0;border-image:none}
+ html[data-cosmos=e] #home .entry-card,html[data-cosmos=e] #home .entry-card:first-of-type{height:var(--row);min-height:0;padding:0 10px;justify-content:flex-start;border:0;border-bottom:1px solid #ffd79a8c}
+ html[data-cosmos=e] #home .entry-card:first-of-type{border-top:1px solid #ffd79a8c}
+ html[data-cosmos=e] #home .entry-card+.entry-card{border-left:0}
+ html[data-cosmos=e] #home .entry-card::before,html[data-cosmos=e] #home .entry-card::after{display:block}
+ html[data-cosmos=e] #home .entry-card-title{flex:1;text-align:left;font-size:clamp(21px,min(6.2vw,3.5dvh),38px)}
+}
+@media(max-aspect-ratio:62/100){html[data-cosmos=e]{--ty:.225;--tw:min(78vw,var(--fh)*.42)}html[data-cosmos=e] #home .entry-grid{top:calc(var(--ft) + var(--fh)*.765)}}
