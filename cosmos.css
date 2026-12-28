@@ -21,7 +21,7 @@ html[data-cosmos] #home .entry-card:first-of-type{border-top-color:#ffd79a8c}
 html[data-cosmos] #home .entry-card-title{background:linear-gradient(100deg,#fff1d0,#ffd690 55%,#eaa766);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 5px #000b)}
 
 html[data-cosmos=a]{--tx:50%;--ty:.522;--tw:min(35vw,64dvh)}
-html[data-cosmos=b]{--tx:50%;--ty:.5;--tw:calc(var(--fh)*.50);--scrim:radial-gradient(ellipse 34% 52% at 94% 78%,#080302d9,#08030294 55%,transparent)}
+html[data-cosmos=b]{--tx:50%;--ty:.5;--tw:calc(var(--fh)*.50);--scrim:radial-gradient(ellipse 34% 52% at 94% 78%,#050403d9,#05040394 55%,transparent)}
 html[data-cosmos=c]{--tx:75.5%;--ty:.31;--tw:min(34vw,64dvh);--scrim:radial-gradient(ellipse 34% 44% at 92% 84%,#0a0305d9,#0a030580 58%,transparent)}
 html[data-cosmos=d]{--tx:73%;--ty:.36;--tw:min(37vw,70dvh)}
 
@@ -33,7 +33,7 @@ html[data-cosmos=d]{--tx:73%;--ty:.36;--tw:min(37vw,70dvh)}
  html[data-cosmos] #home .entry-card::before,html[data-cosmos] #home .entry-card::after{display:none}
  html[data-cosmos] #home .entry-card-title{flex:none;text-align:center;font-size:clamp(17px,4.9vw,30px)}
  html[data-cosmos=a]{--ty:.435;--tw:min(80vw,var(--fh)*.42);--ny:calc(var(--ft) + var(--fh)*.585)}
- html[data-cosmos=b]{--ty:.5;--tw:min(68vw,var(--fh)*.40);--ny:calc(100dvh - 19dvh);--scrim:linear-gradient(transparent 68%,#080302b8 84%,#080302e0)}
+ html[data-cosmos=b]{--ty:.5;--tw:min(68vw,var(--fh)*.40);--ny:calc(100dvh - 19dvh);--scrim:linear-gradient(transparent 68%,#050403b8 84%,#050403e0)}
  html[data-cosmos=c]{--ty:.265;--tw:min(74vw,var(--fh)*.42);--ny:calc(100dvh - 17dvh);--scrim:linear-gradient(transparent 74%,#0a0305b8 88%,#0a0305e0)}
  html[data-cosmos=d]{--ty:.635;--tw:min(80vw,var(--fh)*.42);--ny:min(calc(var(--ft) + var(--fh)*.775),calc(100dvh - 15dvh))}
 }
