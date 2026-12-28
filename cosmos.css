@@ -45,4 +45,14 @@ html[data-cosmos=d]{--tx:73%;--ty:.36;--tw:min(37vw,70dvh)}
  html[data-cosmos=b]{--ny:calc(100dvh - 11.5dvh)}
  html[data-cosmos=b] #home .entry-card,html[data-cosmos=b] #home .entry-card:first-of-type{padding-block:clamp(10px,1.9dvh,20px)}
 }
+/* 황금 지평선: 세로 화면에서도 메뉴를 웹처럼 위아래로 쌓는다 */
+@media(max-aspect-ratio:78/100){
+ html[data-cosmos=b]{--row:clamp(48px,7.2dvh,86px)}
+ html[data-cosmos=b] #home .entry-grid{grid-template-columns:1fr;inset:auto auto max(18px,5.4dvh) 50%;width:min(72vw,470px);border:0;border-image:none}
+ html[data-cosmos=b] #home .entry-card,html[data-cosmos=b] #home .entry-card:first-of-type{height:var(--row);min-height:0;padding:0 10px;justify-content:flex-start;border:0;border-bottom:1px solid #ffd79a8c}
+ html[data-cosmos=b] #home .entry-card:first-of-type{border-top:1px solid #ffd79a8c}
+ html[data-cosmos=b] #home .entry-card+.entry-card{border-left:0}
+ html[data-cosmos=b] #home .entry-card::before,html[data-cosmos=b] #home .entry-card::after{display:block}
+ html[data-cosmos=b] #home .entry-card-title{flex:1;text-align:left;font-size:clamp(21px,min(6.2vw,3.5dvh),38px)}
+}
 @media(prefers-reduced-motion:reduce){#cosmos .fx{display:none}#cosmos img{transition:none}}

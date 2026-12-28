@@ -48,7 +48,7 @@
       draw(t){ if(!on||document.body.dataset.view!=='home'&&start)return; start=start||t; const s=(t-start)/1000; gl.uniform1f(uT,s+3.); gl.uniform1f(uE,Math.min(1,s/1.6)); gl.drawArrays(gl.TRIANGLES,0,3); }
     };
   })():null;
-  const file=x=>`assets/cosmos/${theme}-${{d:'web',t:'tablet',m:'mobile'}[shape]}${x}.webp?v=10`;
+  const file=x=>`assets/cosmos/${theme}-${{d:'web',t:'tablet',m:'mobile'}[shape]}${x}.webp?v=11`;
 
   /* 길을 따라 흐르는 금빛: 머리로 갈수록 밝아지는 네 겹의 선 */
   function runner(d,sec,delay,base=.2,len=150,w=1.6){
@@ -71,10 +71,6 @@
       runner(`M${W*.66} ${H*-.05}Q${W*.86} ${H*.50} ${W*1.08} ${H*.94}`,24,14,.14,260,1.8);
       S(.5,{d:.318,t:.268,m:.232}[shape],shape==='d'?.16:.075,'255,150,70',.42,4.6,0);
       S(.5,{d:.80,t:.81,m:.845}[shape],shape==='d'?.20:.09,'255,120,80',.16,6.2,2);
-    }
-    if(theme==='b'){
-      const r={d:.372,t:.325,m:.236}[shape]*H;
-      runner(circle(W/2,H/2,r),13,0,0,420,4);
     }
     if(theme==='c'){
       const p={d:[.27,.55,.23],t:[.5,.42,.24],m:[.5,.44,.29]}[shape], R=p[2]*H*1.55;
