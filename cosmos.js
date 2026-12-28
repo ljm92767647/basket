@@ -16,7 +16,16 @@
      WebGL이 없거나 '동작 줄이기'면 네트가 함께 그려진 한 장짜리 그림을 그대로 쓴다. */
   const net=theme==='b'&&!still?(()=>{
     const c=document.createElement('canvas'); c.className='net'; const gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false}); if(!gl)return null;
-    img.after(c);
+    const ball=new Image(); ball.alt=''; ball.className='ball'; img.after(ball,c);
+    const AT={d:[.28633,.13472,.41953],t:[.06445,.18555,.85547],m:[-.03333,.26303,1.04786]};   // 공 그림 위치(왼쪽, 위, 폭)
+    const FLY=1.05;                                                                             // 공이 림까지 날아오는 시간(초)
+    /* 오른쪽 위 먼 곳에서 돌며 날아와 림에 꽂히고, 그 순간 네트가 출렁인다. 이후엔 네트가 칠 때마다 살짝 밀린다. */
+    function move(s){
+      let x=0,y=0,k=1,a=0;
+      if(s<FLY){const p=Math.max(0,s/FLY),f=1-p*p*(1.6-.6*p); x=14*f; y=-17*f-4*Math.sin(Math.PI*p)*f; k=1-.60*f; a=150*f;}
+      else{const c=(s-FLY)%8.5,h=(s-FLY<8.5?1:.55)*Math.exp(-c*2.3)*Math.sin(c*8.5); k=1+.034*h; x=-.75*h; y=.9*h; a=-1.4*h+.35*Math.sin((s-FLY)*.55);}
+      ball.style.transform=`translate(${x}%,${y}%) rotate(${a}deg) scale(${k})`;
+    }
     const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}, P=gl.createProgram();
     gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}'));
     gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D n;uniform float T,asp,r0,ease;
@@ -35,20 +44,22 @@
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P,0,'a');
     gl.vertexAttribPointer(gl.getAttribLocation(P,'a'),2,gl.FLOAT,false,0,0); gl.enableVertexAttribArray(gl.getAttribLocation(P,'a'));
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); for(const [k,x] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,x);
-    const U=k=>gl.getUniformLocation(P,k), uT=U('T'),uE=U('ease'),uA=U('asp'),uR=U('r0'); let on=false,start=0,job=0;
-    c.addEventListener('webglcontextlost',()=>{on=false;c.remove();img.src=file('');});
+    const U=k=>gl.getUniformLocation(P,k), uT=U('T'),uE=U('ease'),uA=U('asp'),uR=U('r0'); let on=false,start=0,job=0,skip=0;
+    c.addEventListener('webglcontextlost',()=>{on=false;c.remove();ball.remove();img.src=file('');});
+    let seen=false; const show=v=>[c,ball].forEach(e=>e.style.opacity=v);
     return {
-      load(){ const id=++job, a=new Image(), b=new Image(); on=false; c.style.visibility='hidden';
-        a.src=file('-base'); b.src=file('-net');
-        Promise.all([a.decode(),b.decode()]).then(()=>{ if(id!==job)return;
+      load(){ const id=++job, a=new Image(), b=new Image(), o=new Image(); on=false; show(0);
+        a.src=file('-base'); b.src=file('-net'); o.src=file('-ball');
+        Promise.all([a.decode(),b.decode(),o.decode()]).then(()=>{ if(id!==job)return;
           gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b);
           const [W,H]=SIZE[shape]; gl.uniform1f(uA,W/H); gl.uniform1f(uR,{d:.335,t:.292,m:.216}[shape]);
-          on=true; start=0; this.draw(performance.now()); c.style.visibility=''; img.src=a.src; }).catch(()=>{}); },
+          const [l,t,w]=AT[shape]; ball.src=o.src; ball.style.left=l*100+'%'; ball.style.top=t*100+'%'; ball.style.width=w*100+'%';
+          on=true; start=0; skip=seen||document.body.dataset.view!=='home'?FLY:0; seen=true; this.draw(performance.now()); img.src=a.src; show(1); }).catch(()=>{ if(id===job){ball.remove();c.remove();img.src=file('');} }); },
       size(w,h){const d=Math.min(devicePixelRatio||1,1.5)*1.075; c.width=w*d; c.height=h*d; gl.viewport(0,0,c.width,c.height); if(on)this.draw(performance.now());},
-      draw(t){ if(!on||document.body.dataset.view!=='home'&&start)return; start=start||t; const s=(t-start)/1000; gl.uniform1f(uT,s+3.); gl.uniform1f(uE,Math.min(1,s/1.6)); gl.drawArrays(gl.TRIANGLES,0,3); }
+      draw(t){ if(!on||document.body.dataset.view!=='home'&&start)return; start=start||t; const s=(t-start)/1000+skip; move(s); gl.uniform1f(uT,s-FLY+17.); gl.uniform1f(uE,Math.min(1,.25+s/FLY*.75)); gl.drawArrays(gl.TRIANGLES,0,3); }
     };
   })():null;
-  const file=x=>`assets/cosmos/${theme}-${{d:'web',t:'tablet',m:'mobile'}[shape]}${x}.webp?v=1`;
+  const file=x=>`assets/cosmos/${theme}-${{d:'web',t:'tablet',m:'mobile'}[shape]}${x}.webp?v=2`;
 
   /* 길을 따라 흐르는 금빛: 머리로 갈수록 밝아지는 네 겹의 선 */
   function runner(d,sec,delay,base=.2,len=150,w=1.6){
@@ -75,7 +86,7 @@
     if(theme==='b'){
       const r={d:.372,t:.325,m:.236}[shape]*H;
       runner(circle(W/2,H/2,r),13,0,0,420,4); runner(circle(W/2,H/2,r*1.42),34,12,.14,260,1.8); runner(circle(W/2,H/2,r*2.05),47,30,.09,320,1.8);
-      S(.5+Math.cos(-.95)*{d:.309*.5625,t:.271*4/3,m:.206*2.164}[shape],.5+Math.sin(-.95)*{d:.309,t:.271,m:.206}[shape],shape==='d'?.17:.09,'255,214,160',.62,5,0);
+      S(.5+Math.cos(-.95)*{d:.309*.5625,t:.271*4/3,m:.206*2.164}[shape],.5+Math.sin(-.95)*{d:.309,t:.271,m:.206}[shape],shape==='d'?.17:.09,'255,176,84',.34,5,0);
     }
     if(theme==='c'){
       const p={d:[.27,.55,.23],t:[.5,.42,.24],m:[.5,.44,.29]}[shape], R=p[2]*H*1.55;
@@ -101,7 +112,7 @@
     const k=Math.max(w/W,h/H),fw=W*k,fh=H*k,fx=next==='d'?FOCUS[theme]:.5;
     const set=(n,v)=>root.style.setProperty(n,v+'px');
     set('--fw',fw);set('--fh',fh);set('--fl',(w-fw)*fx);set('--ft',(h-fh)/2);
-    if(next!==shape){shape=next;img.classList.remove('on');img.src=file('');net&&net.load();lines(W,H);field(W,H);if(img.complete&&img.naturalWidth)img.classList.add('on');}
+    if(next!==shape){shape=next;img.classList.remove('on');net?net.load():img.src=file('');lines(W,H);field(W,H);if(img.complete&&img.naturalWidth)img.classList.add('on');}
     const d=Math.min(devicePixelRatio||1,1.5); cv.width=fw*d; cv.height=fh*d; view=cv.width/W; net&&net.size(fw,fh); draw(0);
   }
   function draw(t){
