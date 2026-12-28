@@ -48,7 +48,7 @@
       draw(t){ if(!on||document.body.dataset.view!=='home'&&start)return; start=start||t; const s=(t-start)/1000; gl.uniform1f(uT,s+3.); gl.uniform1f(uE,Math.min(1,s/1.6)); gl.drawArrays(gl.TRIANGLES,0,3); }
     };
   })():null;
-  const file=x=>`assets/cosmos/${theme}-${{d:'web',t:'tablet',m:'mobile'}[shape]}${x}.webp?v=7`;
+  const file=x=>`assets/cosmos/${theme}-${{d:'web',t:'tablet',m:'mobile'}[shape]}${x}.webp?v=8`;
 
   /* 길을 따라 흐르는 금빛: 머리로 갈수록 밝아지는 네 겹의 선 */
   function runner(d,sec,delay,base=.2,len=150,w=1.6){
