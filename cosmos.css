@@ -58,7 +58,7 @@ html[data-cosmos=d]{--tx:73%;--ty:.36;--tw:min(37vw,70dvh)}
 @media(prefers-reduced-motion:reduce){#cosmos .fx{display:none}#cosmos img{transition:none}}
 
 /* ═══ e — 한 줄기 빛: 텅 빈 코트 위 황금 공 하나 ═══ */
-html[data-cosmos=e]{--tx:50%;--ty:.27;--tw:min(36vw,64dvh)}
+html[data-cosmos=e]{--tx:50%;--ty:.238;--tw:min(36vw,64dvh)}
 @media(min-aspect-ratio:92/100) and (max-aspect-ratio:6/5){
  html[data-cosmos=e]{--tw:min(62vw,60dvh);--ny:88.5dvh}
  html[data-cosmos=e] #home .entry-card,html[data-cosmos=e] #home .entry-card:first-of-type{height:7.6dvh;min-height:0;padding-block:0}
