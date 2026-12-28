@@ -1,39 +1,44 @@
-#cosmos{position:fixed;top:0;left:0;width:100vw;height:100dvh;overflow:hidden;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 65%,#0c0603,transparent 48%),#040304;
-}
-#cosmos canvas{position:absolute;inset:0;width:100%;height:100%}
-#cosmos .mist{
- position:absolute;width:min(68vw,116vh);aspect-ratio:1;
- background:url(assets/stardust.webp) center/contain no-repeat;
- mix-blend-mode:screen;
- transform:translate(-50%,-50%) rotate(var(--angle));
-}
-#cosmos .west{left:5%;top:34%;--angle:5deg}
-#cosmos .east{left:93%;top:15%;--angle:119deg;opacity:.28}
-#cosmos .planet{position:absolute;left:0;bottom:0;width:100%;height:30%;pointer-events:none;mix-blend-mode:screen;--end:1630px;}
-#cosmos .solar-arc{
- transform:translateX(610px);
- animation:rim-pass 24s linear -8s infinite;
-}
-@keyframes rim-pass{
- from{transform:translateX(-160px);opacity:0}
- 12%,86%{opacity:1}
- to{transform:translateX(var(--end));opacity:0}
-}
-@media(min-aspect-ratio:6/5){#home .medallion{top:39%;width:min(79vw,119dvh)}}
-#cosmos::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 31% at 88% 81%,#020101fa,#020101dd 47%,transparent),linear-gradient(transparent 82%,#05010066)}
-body:not([data-view=home]) #cosmos::after{background:#0806089c}
+/* ═══ COSMOS — 농구 우주 배경 (index.html <html data-cosmos="a|b|c|d"> 로 시안 선택) ═══ */
+#cosmos{position:fixed;top:0;left:0;width:100vw;height:100dvh;overflow:hidden;z-index:-1;pointer-events:none;background:#05040a}
+#cosmos .frame{position:absolute;left:var(--fl,0);top:var(--ft,0);width:var(--fw,100%);height:var(--fh,100%)}
+#cosmos .frame>*{position:absolute;inset:0;width:100%;height:100%}
+#cosmos img{object-fit:cover;opacity:0;transition:opacity .9s ease}
+#cosmos img.on{opacity:1}
+#cosmos .frame>.net{inset:-3.75%;width:107.5%;height:107.5%}
+#cosmos svg{overflow:visible}
+#cosmos::after{content:"";position:absolute;inset:0;background:var(--scrim,none);transition:background-color .5s}
+body:not([data-view=home]) #cosmos::after{background:#07060cc9}
+body:not([data-view=home]) #cosmos .fx{opacity:.25}
+
+/* 홈: 배경이 주인공이므로 로고 원형 트로피는 숨김 */
+html[data-cosmos] #cup{display:none}
+html[data-cosmos] #home .medallion{display:block;left:var(--tx);top:calc(var(--ft) + var(--fh)*var(--ty));width:var(--tw);transform:translate(-50%,-50%);z-index:2}
+html[data-cosmos] #home .medallion #home-title{width:100%!important;margin:0!important}
+html[data-cosmos] #home-title .lettering{filter:drop-shadow(0 2px 10px #000a) drop-shadow(0 0 30px #0006)}
+html[data-cosmos] #home .entry-grid{inset:auto 2.6vw 10.5dvh auto;width:clamp(230px,21vw,430px)}
+html[data-cosmos] #home .entry-card{padding:clamp(14px,3.6dvh,40px) 12px;border-color:#ffd79a8c}
+html[data-cosmos] #home .entry-card:first-of-type{border-top-color:#ffd79a8c}
+html[data-cosmos] #home .entry-card-title{background:linear-gradient(100deg,#fff1d0,#ffd690 55%,#eaa766);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 5px #000b)}
+
+html[data-cosmos=a]{--tx:50%;--ty:.522;--tw:min(35vw,64dvh)}
+html[data-cosmos=b]{--tx:50%;--ty:.5;--tw:calc(var(--fh)*.50);--scrim:radial-gradient(ellipse 34% 52% at 94% 78%,#020812e0,#0208129c 55%,transparent)}
+html[data-cosmos=c]{--tx:75.5%;--ty:.31;--tw:min(34vw,64dvh);--scrim:radial-gradient(ellipse 34% 44% at 92% 84%,#0a0305d9,#0a030580 58%,transparent)}
+html[data-cosmos=d]{--tx:73%;--ty:.36;--tw:min(37vw,70dvh)}
+
 @media(max-aspect-ratio:6/5){
- #cosmos .mist{width:111vw}
- #cosmos .west{left:3%;top:19%}
- #cosmos .east{left:91%;top:10%}
- #cosmos .planet{height:25%;--end:1180px}
-
- #cosmos::after{background:linear-gradient(transparent 61%,#04020266 71%,transparent 74%,transparent 88%,#05010066)}
- #home .entry-grid{bottom:27dvh}
- #home .entry-card{padding:.9dvh 0}
-
- #home .medallion{top:4dvh;gap:2dvh}
- #cup{width:min(72vw,37dvh)}
+ html[data-cosmos] #home .medallion{--tx:50%;left:50%}
+ html[data-cosmos] #home .entry-grid{display:grid;grid-template-columns:1fr 1fr;inset:var(--ny) auto auto 50%;transform:translateX(-50%)!important;width:min(86vw,560px);border-block:1px solid;border-image:linear-gradient(90deg,transparent,#ffd79a 22%,#ffd79a 78%,transparent) 1;padding:0}
+ html[data-cosmos] #home .entry-card,html[data-cosmos] #home .entry-card:first-of-type{border:0;padding:clamp(17px,2.7dvh,30px) 0;justify-content:center}
+ html[data-cosmos] #home .entry-card+.entry-card{border-left:1px solid #ffd79a66}
+ html[data-cosmos] #home .entry-card::before,html[data-cosmos] #home .entry-card::after{display:none}
+ html[data-cosmos] #home .entry-card-title{flex:none;text-align:center;font-size:clamp(17px,4.9vw,30px)}
+ html[data-cosmos=a]{--ty:.435;--tw:min(80vw,var(--fh)*.42);--ny:calc(var(--ft) + var(--fh)*.585)}
+ html[data-cosmos=b]{--ty:.5;--tw:min(68vw,var(--fh)*.40);--ny:calc(100dvh - 19dvh);--scrim:linear-gradient(transparent 68%,#020812c4 84%,#020812e6)}
+ html[data-cosmos=c]{--ty:.265;--tw:min(74vw,var(--fh)*.42);--ny:calc(100dvh - 17dvh);--scrim:linear-gradient(transparent 74%,#0a0305b8 88%,#0a0305e0)}
+ html[data-cosmos=d]{--ty:.635;--tw:min(80vw,var(--fh)*.42);--ny:min(calc(var(--ft) + var(--fh)*.775),calc(100dvh - 15dvh))}
 }
-
-@media(prefers-reduced-motion:reduce){#cosmos .solar-arc{animation:none}}
+@media(min-aspect-ratio:62/100) and (max-aspect-ratio:6/5){
+ html[data-cosmos=c]{--ty:.195;--tw:min(56vw,var(--fh)*.42)}
+ html[data-cosmos=d]{--ty:.725;--tw:min(56vw,var(--fh)*.42);--ny:calc(100dvh - 15dvh)}
+}
+@media(prefers-reduced-motion:reduce){#cosmos .fx{display:none}#cosmos img{transition:none}}
